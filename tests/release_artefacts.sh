@@ -26,8 +26,8 @@ if ! grep -q 'natigen-dart doctor --json' .github/ISSUE_TEMPLATE/bug.yml; then
   exit 1
 fi
 
-if ! grep -q 'dart compile exe' .github/workflows/release.yml; then
-  echo "release_artefacts: release.yml does not compile an exe" >&2
+if ! grep -q 'dart build cli' .github/workflows/release.yml; then
+  echo "release_artefacts: release.yml does not build the CLI bundle" >&2
   exit 1
 fi
 

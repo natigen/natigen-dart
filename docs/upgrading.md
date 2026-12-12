@@ -119,8 +119,10 @@ still depends on the old names.
 
 ## Releases
 
-GitHub Releases attach a native `dart compile exe` binary per OS. Homebrew
-installs that macOS binary through the formula `scripts/formula.sh` writes.
+GitHub Releases attach a `dart build cli` bundle per OS: `bin/natigen-dart`
+and the native libraries its build hooks produced under `lib/`, because
+`dart compile exe` refuses a package with build hooks. Homebrew installs the
+macOS bundle through the formula `scripts/formula.sh` writes.
 `dart pub publish` is a separate creator step, not part of the tag workflow.
 Both packages are already clean under `dart pub publish --dry-run`: the JVM
 and facade goldens that import `jni`, `objective_c`, or `natigen_dart_runtime`

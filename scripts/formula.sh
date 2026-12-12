@@ -2,7 +2,7 @@
 #
 # Print the Homebrew formula for one Natigen Dart release.
 #
-#   scripts/formula.sh <version> <sha256 of the macOS arm64 binary>
+#   scripts/formula.sh <version> <sha256 of natigen-dart-macos-arm64.tar.gz>
 #
 # A formula, not a cask: Natigen Dart is a CLI that lives in Homebrew's prefix.
 # Change this script rather than a tap copy; the next release overwrites it.
@@ -31,13 +31,16 @@ class NatigenDart < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/natigen/natigen-dart/releases/download/v#{version}/natigen-dart-macos-arm64"
+      url "https://github.com/natigen/natigen-dart/releases/download/v#{version}/natigen-dart-macos-arm64.tar.gz"
       sha256 "${SHA}"
     end
   end
 
   def install
-    bin.install "natigen-dart-macos-arm64" => "natigen-dart"
+    # A dart build cli bundle: the executable finds its hook-built
+    # libraries in ../lib, so both directories stay together.
+    libexec.install "bin", "lib"
+    bin.install_symlink libexec/"bin/natigen-dart"
   end
 
   test do

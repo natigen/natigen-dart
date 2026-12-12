@@ -28,7 +28,7 @@ Done when `swift.g.dart` documents `GreeterWrapper` and its members with the Swi
 
 ### P8-3. Release and publish
 
-Release engineering: `dart pub publish` for `natigen-dart` and `natigen_dart_runtime`; GitHub Release with `dart compile exe` binaries built natively per OS (cross-compile only targets Linux); Homebrew tap formula; `pana` score target ≥ 140; CHANGELOG; version policy: Natigen Dart minor bump per upstream generator major. Telemetry: none. Issue templates ask for `natigen-dart doctor --json` output.
+Release engineering: `dart pub publish` for `natigen_dart` and `natigen_dart_runtime`; GitHub Release with `dart build cli` bundles built natively per OS (cross-compile only targets Linux); Homebrew tap formula; `pana` score target ≥ 140; CHANGELOG; version policy: Natigen Dart minor bump per upstream generator major. Telemetry: none. Issue templates ask for `natigen-dart doctor --json` output.
 
 Depends on P8-1. Do not `pub publish` until asked. Done when packages are published and the release artefacts above exist.
 

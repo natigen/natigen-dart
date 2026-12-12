@@ -49,7 +49,8 @@ Nothing is bound that was not asked for, and nothing asked for disappears quietl
 - `docs/adr/` — decisions already made. `docs/research-raw/` — raw agent reports and fact-check logs.
 
 
-There is no release yet. Releases are set up to ship a `dart compile exe` binary per OS on
+There is no release yet. Releases are set up to ship a `dart build cli` bundle (the
+`natigen-dart` executable and the native libraries its build hooks produce) per OS on
 GitHub Releases and a Homebrew formula (`scripts/formula.sh`) in `pyrlyn/homebrew-tap`.
 Packages are not published to pub.dev until the creator says so.
 
