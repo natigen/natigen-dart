@@ -41,23 +41,23 @@ jobs:
           ref: ${{ steps.pr.outputs.sha }}
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: 3.14.0
+          sdk: 3.14.3
       - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: dart pub get
       - run: npm ci
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - name: Fast checks
         run: |
           dart format --output=none --set-exit-if-changed packages fixtures
           dart analyze --fatal-infos
       - run: dart test
-        working-directory: packages/bindsmith_runtime
+        working-directory: packages/natigen_dart_runtime
       - run: dart test
-        working-directory: packages/bindsmith
+        working-directory: packages/natigen_dart
       - run: node --test
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - name: Post result
         if: always()
         uses: actions/github-script@v9

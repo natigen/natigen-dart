@@ -1,11 +1,11 @@
-<!-- GENERATED from packages/bindsmith/lib/src/config/schema.dart — do not
+<!-- GENERATED from packages/natigen_dart/lib/src/config/schema.dart — do not
      edit. Run `dart test` with UPDATE_GOLDENS=1 to rewrite it. -->
 
 # Configuration reference
 
-Every key `bindsmith.yaml` accepts, written from the JSON Schema the loader
-validates against — so this page cannot drift away from what bindsmith
-enforces. `bindsmith init` writes that same schema next to your configuration
+Every key `natigen_dart.yaml` accepts, written from the JSON Schema the loader
+validates against — so this page cannot drift away from what Natigen Dart
+enforces. `natigen-dart init` writes that same schema next to your configuration
 and points the file at it, so an editor completes and checks these keys as you
 type them.
 
@@ -57,7 +57,7 @@ One entry per Flutter platform to generate for.
 | `hide` | boolean | — |
 | `threading` | string | One of `any`, `main`. |
 | `nullability` | [object](#fixupnullability) | — |
-| `ack` | boolean | A human reviewed this symbol: drop its verify markers. |
+| `ack` | boolean | A human reviewed this symbol: its verify markers are kept as acknowledged and no longer fail natigen-dart verify. |
 
 ## verify
 
@@ -108,7 +108,7 @@ One entry per Flutter platform to generate for.
 
 ## deps
 
-Packages to resolve and pin in bindsmith.lock.
+Packages to resolve and pin in natigen_dart.lock.
 
 | Key | Type | Notes |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-// Swift-only value types: no @objc, so Dart reaches them through bindsmith's
+// Swift-only value types: no @objc, so Dart reaches them through Natigen Dart's
 // generated wrapper (wrapper: auto).
 
 /// A playback level. A struct, so swift2objc cannot represent it as-is.

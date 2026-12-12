@@ -12,22 +12,22 @@ need() {
 }
 
 need LICENSE
-need packages/bindsmith/LICENSE
-need packages/bindsmith/CHANGELOG.md
-need packages/bindsmith_runtime/CHANGELOG.md
-need packages/bindsmith/README.md
-need packages/bindsmith_runtime/README.md
+need packages/natigen_dart/LICENSE
+need packages/natigen_dart/CHANGELOG.md
+need packages/natigen_dart_runtime/CHANGELOG.md
+need packages/natigen_dart/README.md
+need packages/natigen_dart_runtime/README.md
 need .github/ISSUE_TEMPLATE/bug.yml
 need scripts/formula.sh
 need .github/workflows/release.yml
 
-if ! grep -q 'bindsmith doctor --json' .github/ISSUE_TEMPLATE/bug.yml; then
+if ! grep -q 'natigen-dart doctor --json' .github/ISSUE_TEMPLATE/bug.yml; then
   echo "release_artefacts: bug template does not ask for doctor --json" >&2
   exit 1
 fi
 
-if ! grep -q 'dart compile exe' .github/workflows/release.yml; then
-  echo "release_artefacts: release.yml does not compile an exe" >&2
+if ! grep -q 'dart build cli' .github/workflows/release.yml; then
+  echo "release_artefacts: release.yml does not build the CLI bundle" >&2
   exit 1
 fi
 
@@ -39,7 +39,7 @@ fi
 zeros="$(awk 'BEGIN { while (n++ < 64) printf "0" }')"
 out="$(bash scripts/formula.sh 0.1.0 "$zeros")"
 case "$out" in
-  *"class Bindsmith < Formula"*) ;;
+  *"class NatigenDart < Formula"*) ;;
   *) echo "release_artefacts: formula.sh did not emit a Formula" >&2; exit 1 ;;
 esac
 

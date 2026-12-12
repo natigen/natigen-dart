@@ -1,5 +1,5 @@
 // Implementation of geometry.h, built into a shared library by
-// `packages/bindsmith/test/emit/facade_c_test.dart` so the generated facade
+// `packages/natigen_dart/test/emit/facade_c_test.dart` so the generated facade
 // can be called for real: an arena copy or a UTF-8 conversion that is subtly
 // wrong still compiles, and only a call catches it.
 #include "geometry.h"

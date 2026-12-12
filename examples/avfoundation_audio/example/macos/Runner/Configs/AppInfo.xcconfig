@@ -8,7 +8,7 @@
 PRODUCT_NAME = avfoundation_audio_example
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.listepo.bindsmith.avfoundationAudioExample
+PRODUCT_BUNDLE_IDENTIFIER = io.github.natigen.dart.avfoundationAudioExample
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.listepo.bindsmith. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 io.github.natigen.dart. All rights reserved.

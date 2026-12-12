@@ -1,4 +1,4 @@
-// Fixture for the bindsmith Swift driver: an Objective-C representable class
+// Fixture for the Natigen Dart Swift driver: an Objective-C representable class
 // next to Swift-only shapes (a value type and a generic) that only exist
 // through the wrapper swift2objc generates.
 

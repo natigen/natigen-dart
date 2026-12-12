@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="bindsmith generate terminal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-label="natigen-dart generate terminal">
   <defs>
     <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0C0D0F"/>
@@ -18,13 +18,13 @@
     <circle cx="28" cy="24" r="6" fill="#B5403A"/>
     <circle cx="50" cy="24" r="6" fill="#C87941"/>
     <circle cx="72" cy="24" r="6" fill="#3D8B6E"/>
-    <text x="520" y="30" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" fill="#A39B90">bindsmith — generate · 6/6 ok</text>
+    <text x="520" y="30" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" fill="#A39B90">Natigen Dart — generate · 6/6 ok</text>
     <!-- Body -->
     <rect x="1" y="48" width="1038" height="611" fill="#121416"/>
     <!-- Subtle column guide -->
     <line x1="72" y1="64" x2="72" y2="640" stroke="#22252A" stroke-width="1"/>
     <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="26" fill="#EDE8E1">
-      <text x="56" y="108"><tspan fill="#C87941">$</tspan> bindsmith generate</text>
+      <text x="56" y="108"><tspan fill="#C87941">$</tspan> natigen-dart generate</text>
       <text x="56" y="168"><tspan fill="#13B9FD">→</tspan> ios <tspan fill="#A39B90">(swiftgen)</tspan> <tspan fill="#5C564E">…………</tspan> <tspan fill="#C87941">✓</tspan> <tspan fill="#E8A05C">ok</tspan></text>
       <text x="56" y="220"><tspan fill="#13B9FD">→</tspan> android <tspan fill="#A39B90">(jnigen)</tspan> <tspan fill="#5C564E">………</tspan> <tspan fill="#C87941">✓</tspan> <tspan fill="#E8A05C">ok</tspan></text>
       <text x="56" y="272"><tspan fill="#13B9FD">→</tspan> macos <tspan fill="#5C564E">…………………</tspan> <tspan fill="#C87941">✓</tspan> <tspan fill="#E8A05C">ok</tspan></text>

@@ -1,37 +1,34 @@
 #!/usr/bin/env bash
-# The one place a bindsmith release version is decided (bump.yml runs it).
+# The one place a Natigen Dart release version is decided.
 #
 #   scripts/release.sh [patch|minor|major] [--dry-run|--local]
 #
-#   (none)     start the Bump workflow (gh workflow run bump.yml -f level=...)
 #   --dry-run  print the version that would be released; change nothing
-#   --local    make the version commit and stop (what bump.yml runs)
+#              (the default)
+#   --local    make the version commit and stop
 #
-# The version in packages/bindsmith/pubspec.yaml is the version to release; it
+# The version in packages/natigen_dart/pubspec.yaml is the version to release; it
 # is raised (scripts/bump_version.dart) only when `v<version>` is already
-# tagged, and both pubspecs move together. Never pushes, never tags: bump.yml
-# lands the commit through a pull request with green checks, then tags the
-# commit that landed on main.
+# tagged, and both pubspecs move together. Never pushes, never tags: the rest
+# of a release is the creator's, in the order docs/upgrading.md ("Releases")
+# gives — land the commit through a pull request, tag the commit on main,
+# create a draft release, dispatch release.yml on the tag.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 level="${1:-patch}"
-mode="${2:-}"
+mode="${2:---dry-run}"
 case "$level" in
   patch | minor | major) ;;
   *) echo "level must be patch, minor or major (got '$level')" >&2; exit 2 ;;
 esac
 case "$mode" in
-  "")
-    gh workflow run bump.yml -f level="$level"
-    echo "Bump and release ($level) started: gh run list --workflow bump.yml"
-    exit 0 ;;
   --dry-run | --local) ;;
   *) echo "unknown option: $mode" >&2; exit 2 ;;
 esac
 
-pubspecs=(packages/bindsmith/pubspec.yaml packages/bindsmith_runtime/pubspec.yaml)
+pubspecs=(packages/natigen_dart/pubspec.yaml packages/natigen_dart_runtime/pubspec.yaml)
 current="$(awk '/^version: / { print $2; exit }' "${pubspecs[0]}")"
 [ -n "$current" ] || { echo "no version in ${pubspecs[0]}" >&2; exit 1; }
 

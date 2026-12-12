@@ -42,11 +42,11 @@ for a rename, and rarely what you want for a threading annotation.
 | `hide` | Keep it in the model, marked as dropped, and never emit it. |
 | `threading` | `main` or `any`: declare which thread the symbol has to be called on. On a declaration this applies to every member. |
 | `nullability` | `returns: nonnull \| nullable \| unknown`, overriding what the driver inferred. |
-| `ack` | Remove the verify markers: a human has reviewed this symbol. |
+| `ack` | Acknowledge the verify markers: a human has reviewed this symbol. |
 
 ## Recipes
 
-**Hide a deprecated family.** Hiding keeps the symbol in `bindsmith dump` with
+**Hide a deprecated family.** Hiding keeps the symbol in `natigen-dart dump` with
 a marker saying a fixup hid it, so a reviewer can see the API was trimmed
 rather than never generated.
 
@@ -81,11 +81,13 @@ When you have read the implementation, say so:
   nullability: { returns: nonnull }
 ```
 
-**Acknowledge a marker you have reviewed.** `ack` removes the verify markers
-from one symbol and nothing else, which is what stops `bindsmith verify`
-failing on it. Use it per symbol, never with a broad glob — the markers are the
-only record that a translation was inexact, and a pattern like `symbol: "*"`
-with `ack: true` silently discards every one of them.
+**Acknowledge a marker you have reviewed.** `ack` turns the verify markers of
+one symbol into `acknowledged` ones and changes nothing else: they leave the
+generated code, which is what stops `natigen-dart verify` failing on it, and
+stay in `natigen-dart dump` and `explain`. Use it per symbol, never with a
+broad glob — the markers are the only review record that a translation was
+inexact, and a pattern like `symbol: "*"` with `ack: true` waves every one of
+them through.
 
 ```yaml
 - match: { symbol: "Client.onEvent" }
@@ -102,5 +104,5 @@ Kotlin bridge, or a C++ `extern "C"` shim, each committed and fed back through
 the ordinary driver.
 
 The one thing to be careful with is `ack`. Everything else here is visible in
-the generated code; `ack` removes a warning, and it is the one fixup that can
+the generated code; `ack` silences a warning, and it is the one fixup that can
 make a real problem invisible.

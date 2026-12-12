@@ -1,6 +1,6 @@
-# bindsmith
+# Natigen Dart
 
-One `bindsmith.yaml`, six Flutter platforms. bindsmith reads a native API and
+One `natigen_dart.yaml`, six Flutter platforms. Natigen Dart reads a native API and
 writes the Dart that calls it — for Android, iOS, macOS, Windows, Linux and
 Web — by driving the official generators through their library APIs and adding
 what none of them cover.
@@ -23,11 +23,11 @@ in `research.md`, with the raw evidence under `docs/research-raw/`.
 
 ## What it is not
 
-bindsmith generates code ahead of time and commits it. There is no runtime
+natigen-dart generates code ahead of time and commits it. There is no runtime
 reflection, no dynamic proxy, and nothing that inspects a native library while
 your app is running. What you ship is Dart you can read, and a review marker
 anywhere the translation was not exact.
 
 It also does not hide a failure. A declaration that no driver can map is not
-dropped: it stays in the model with a marker saying why, `bindsmith dump`
-prints it, and `bindsmith explain` tells you what happened to one symbol.
+dropped: it stays in the model with a marker saying why, `natigen-dart dump`
+prints it, and `natigen-dart explain` tells you what happened to one symbol.

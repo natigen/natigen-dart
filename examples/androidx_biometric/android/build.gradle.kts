@@ -1,4 +1,4 @@
-group = "com.listepo.bindsmith.androidx_biometric"
+group = "io.github.natigen.dart.androidx_biometric"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -23,7 +23,7 @@ plugins {
 }
 
 android {
-    namespace = "com.listepo.bindsmith.androidx_biometric"
+    namespace = "io.github.natigen.dart.androidx_biometric"
     compileSdk = 36
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -34,4 +34,4 @@ android {
     }
 }
 
-apply(from = "bindsmith.gradle")
+apply(from = "natigen_dart.gradle")

@@ -37,7 +37,7 @@ class Home extends StatelessComponent {
     ),
   ];
 
-  static const yamlSample = r'''# bindsmith.yaml
+  static const yamlSample = r'''# natigen_dart.yaml
 package: my_plugin
 platforms:
   - android
@@ -86,18 +86,18 @@ platforms:
       div(classes: 'wrap wrap-wide top-inner', [
         a(classes: 'brand', href: './', [
           img(src: 'images/logo.svg', alt: '', width: 32, height: 32),
-          span(classes: 'brand-name', [.text('bindsmith')]),
+          span(classes: 'brand-name', [.text('Natigen Dart')]),
         ]),
         div(classes: 'header-actions', [
           nav(classes: 'nav', attributes: {'aria-label': 'Primary'}, [
-            a(href: 'https://github.com/listepo/bindsmith', [.text('GitHub')]),
+            a(href: 'https://github.com/natigen/natigen-dart', [.text('GitHub')]),
             a(href: '#platforms', [.text('Platforms')]),
             a(href: '#cli', [.text('CLI')]),
             a(href: '#features', [.text('Features')]),
           ]),
           a(
             classes: 'm3-icon-btn',
-            href: 'https://github.com/listepo/bindsmith',
+            href: 'https://github.com/natigen/natigen-dart',
             attributes: {'aria-label': 'Star on GitHub', 'title': 'GitHub'},
             [
               RawText(
@@ -165,11 +165,11 @@ platforms:
         img(
           classes: 'hero-mark',
           src: 'images/logo.svg',
-          alt: 'bindsmith',
+          alt: 'Natigen Dart',
           width: 72,
           height: 72,
         ),
-        p(classes: 'hero-wordmark-text', [.text('bindsmith')]),
+        p(classes: 'hero-wordmark-text', [.text('Natigen Dart')]),
         div(classes: 'hero-meta', [
           span(classes: 'status-chip', [.text('m3 ready')]),
           span(classes: 'badge badge-flutter', [.text('Flutter')]),
@@ -187,7 +187,7 @@ platforms:
         div(classes: 'cta-row', id: 'hero-ctas', [
           a(
             classes: 'cta cta-filled',
-            href: 'https://github.com/listepo/bindsmith',
+            href: 'https://github.com/natigen/natigen-dart',
             [.text('Get started')],
           ),
           a(classes: 'cta cta-text', href: '#cli', [.text('See the CLI')]),
@@ -260,17 +260,17 @@ platforms:
           pre([
             code([
               RawText(
-                '<span class="prompt">\$</span> bindsmith generate\n'
+                '<span class="prompt">\$</span> natigen-dart generate\n'
                 '<span class="dim"># → platform bindings from one YAML</span>\n'
                 '<span class="ok">✓</span> android  ios  web  windows  macos  linux\n'
-                '<span class="prompt">\$</span> bindsmith watch · resolve · dump · explain\n',
+                '<span class="prompt">\$</span> natigen-dart watch · resolve · dump · explain\n',
               ),
             ]),
           ]),
         ]),
         div(classes: 'code-card m3-card m3-card-outlined', id: 'yaml', [
           div(classes: 'code-card-header', [
-            span([.text('bindsmith.yaml')]),
+            span([.text('natigen_dart.yaml')]),
             span(classes: 'tag', [.text('manifest')]),
           ]),
           pre([code([.text(yamlSample)])]),
@@ -358,13 +358,13 @@ platforms:
       div(classes: 'wrap footer-inner', [
         div(classes: 'footer-brand', [
           img(src: 'images/logo.svg', alt: '', width: 28, height: 28),
-          span([.text('Listepo / bindsmith')]),
+          span([.text('natigen / natigen-dart')]),
         ]),
         nav(classes: 'footer-links', [
-          a(href: 'https://github.com/listepo/bindsmith', [
+          a(href: 'https://github.com/natigen/natigen-dart', [
             .text('GitHub'),
           ]),
-          a(href: 'https://github.com/listepo/bindsmith#readme', [
+          a(href: 'https://github.com/natigen/natigen-dart#readme', [
             .text('Docs'),
           ]),
         ]),

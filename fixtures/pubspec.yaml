@@ -1,5 +1,5 @@
-name: bindsmith_fixtures
-description: Fixture inputs and generated outputs used by bindsmith tests. Not published.
+name: natigen_dart_fixtures
+description: Fixture inputs and generated outputs used by Natigen Dart tests. Not published.
 publish_to: none
 resolution: workspace
 
@@ -7,7 +7,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  bindsmith_runtime: ^0.1.0
+  natigen_dart_runtime: ^0.1.0
   dbus: ^0.8.0
   ffi: ^2.2.0
   objective_c: ^9.6.0

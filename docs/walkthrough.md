@@ -2,8 +2,8 @@
 
 [Getting started](getting-started.md) explains each command. This page runs them all, in order, on
 a tiny C library, and shows what you get. Every command and output below comes from a real run on
-macOS with Xcode's command line tools and bindsmith's `main`; the C driver needs libclang
-(`bindsmith doctor` checks).
+macOS with Xcode's command line tools and Natigen Dart's `main`; the C driver needs libclang
+(`natigen-dart doctor` checks).
 
 ## The library
 
@@ -25,11 +25,11 @@ void counter_free(counter *c);
 ```
 
 `src/counter.c` implements the four functions. The package is a normal Dart package with
-`bindsmith` as a dev dependency and `bindsmith_runtime` as a dependency (see
-[getting started](getting-started.md#add-it-to-your-package)), and this `bindsmith.yaml`:
+`natigen-dart` as a dev dependency and `natigen_dart_runtime` as a dependency (see
+[getting started](getting-started.md#add-it-to-your-package)), and this `natigen_dart.yaml`:
 
 ```yaml
-# yaml-language-server: $schema=bindsmith.schema.json
+# yaml-language-server: $schema=natigen_dart.schema.json
 name: my_sdk
 output: lib/src/generated
 facade:
@@ -49,19 +49,19 @@ platforms:
 ## Check the machine, generate, verify
 
 ```console
-$ dart run bindsmith doctor
+$ dart run natigen_dart doctor
 ok      dart        Dart SDK version: 3.13.1 (stable) ... on "macos_arm64"
 ok      libclang    /Library/Developer/CommandLineTools/usr/lib/libclang.dylib
 ok      xcode       /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
 ready: 3 checks
 
-$ dart run bindsmith generate
+$ dart run natigen_dart generate
 lib/src/generated/macos/c.g.dart
 lib/my_sdk.dart
 lib/my_sdk_io.g.dart
 hook/build.dart
 
-$ dart run bindsmith verify
+$ dart run natigen_dart verify
 4 generated files verified, 79 lines
 ```
 
@@ -85,7 +85,7 @@ asset.
 ## Ask what a symbol became
 
 ```console
-$ dart run bindsmith explain counter_add
+$ dart run natigen_dart explain counter_add
 macos  counter_add(counter c, int n) -> int
   from    include/counter.h
 ```
@@ -96,26 +96,26 @@ Save the model once, commit it, and compare against it later. `dump` prints JSON
 stderr away from the file, or `Running build hooks...` ends up in it):
 
 ```console
-$ dart run bindsmith dump 2>/dev/null > api.json
-$ dart run bindsmith diff api.json
+$ dart run natigen_dart dump 2>/dev/null > api.json
+$ dart run natigen_dart diff api.json
 no change: 6 symbols
 ```
 
 Now add `int32_t counter_reset(counter *c);` to the header:
 
 ```console
-$ dart run bindsmith diff api.json; echo "exit $?"
+$ dart run natigen_dart diff api.json; echo "exit $?"
 + macos counter_reset  counter_reset(counter c) -> int
 1 changed of 7 symbols
 exit 1
 
-$ dart run bindsmith generate --check; echo "exit $?"
+$ dart run natigen_dart generate --check; echo "exit $?"
 lib/src/generated/macos/c.g.dart is out of date
 lib/my_sdk_io.g.dart is out of date
-bindsmith: run "bindsmith generate" and commit the result
+natigen-dart: run "natigen-dart generate" and commit the result
 exit 1
 ```
 
-Run `dart run bindsmith generate` and commit; `generate --check` then reports
+Run `dart run natigen_dart generate` and commit; `generate --check` then reports
 `4 generated files are up to date` and exits 0. Put `diff`, `generate --check` and `verify` in CI,
 as in [Keep it honest in CI](getting-started.md#keep-it-honest-in-ci).

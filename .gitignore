@@ -6,7 +6,7 @@ build/
 .vscode/
 node_modules/
 .DS_Store
-packages/bindsmith/tool/ts_sidecar/dist/
+packages/natigen_dart/tool/ts_sidecar/dist/
 .serena/
 
 # Jaspr static site output (source under site/ is tracked)
