@@ -45,7 +45,7 @@ def main() -> int:
         bundle = tmp / "bundle"
         subprocess.run(
             [dart, "build", "cli", "-t", "bin/natigen_dart.dart", "-o", str(bundle)],
-            cwd=ROOT / "packages" / "natigen-dart",
+            cwd=ROOT / "packages" / "natigen_dart",
             check=True,
         )
         project = tmp / "project"
@@ -61,7 +61,7 @@ def main() -> int:
         env = dict(os.environ, PATH=os.pathsep.join(["/usr/bin", "/bin"]))
         try:
             result = subprocess.run(
-                [str(bundle / "bundle" / "bin" / "natigen-dart"), "generate"],
+                [str(bundle / "bundle" / "bin" / "natigen_dart"), "generate"],
                 cwd=project,
                 env=env,
                 timeout=timeout,
