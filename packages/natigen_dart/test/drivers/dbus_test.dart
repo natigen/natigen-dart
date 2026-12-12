@@ -2,10 +2,17 @@
 /// → [DbusDriver] → IR → dart-dbus remote-object client, committed under
 /// `fixtures/lib/generated/dbus/` where `dart analyze --fatal-infos fixtures`
 /// proves it compiles. Pure Dart: no extra toolchain.
+///
+/// The last test calls the committed binding over a real bus through
+/// `fixtures/bin/dbus_greeter.dart`, which starts `package:dbus`'s own message
+/// bus. It needs Linux: dart-dbus authenticates with the Unix user id, which it
+/// only reads there, so on macOS and Windows the client cannot log in.
+@Timeout(Duration(minutes: 5))
 library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:io' as io show Platform;
 
 import 'package:dart_style/dart_style.dart';
 import 'package:natigen_dart/src/drivers/dbus/dbus_driver.dart';
@@ -16,6 +23,7 @@ import 'package:test/test.dart';
 import '../golden.dart';
 
 const _fixture = 'fixtures/dbus/com.example.Greeter.xml';
+const _busCall = 'fixtures/bin/dbus_greeter.dart';
 // Golden paths are relative to this package, where `dart test` runs.
 const _generated = '../../fixtures/lib/generated/dbus/greeter.g.dart';
 // `DbusDriver.load` joins [output] onto the repository root, so this one
@@ -109,4 +117,23 @@ void main() {
     );
     Directory(p.join(_root, 'tool/scratch')).deleteSync(recursive: true);
   });
+
+  test(
+    'the binding calls a method, reads a property and receives a signal over '
+    'a real bus',
+    () async {
+      final result = await Process.run(io.Platform.resolvedExecutable, [
+        'run',
+        _busCall,
+      ], workingDirectory: _root);
+      expect(result.exitCode, 0, reason: '${result.stdout}\n${result.stderr}');
+      expect(
+        result.stdout,
+        contains('Greet, Version and Greeted crossed the bus'),
+      );
+    },
+    skip: io.Platform.isLinux
+        ? false
+        : 'dart-dbus authenticates with the Unix user id, read on Linux only',
+  );
 }
