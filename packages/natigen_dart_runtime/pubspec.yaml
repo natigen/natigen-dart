@@ -1,0 +1,20 @@
+name: natigen_dart_runtime
+description: >-
+  Runtime annotations and helpers used by code generated with Natigen Dart:
+  review markers, platform dispatch and unsupported-API errors.
+version: 0.1.0
+repository: https://github.com/natigen/natigen-dart
+homepage: https://github.com/natigen/natigen-dart
+issue_tracker: https://github.com/natigen/natigen-dart/issues
+topics:
+  - flutter
+  - ffi
+  - cli
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

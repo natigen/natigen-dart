@@ -2,7 +2,7 @@
 # Source: Deploy from a branch, folder /docs). Nothing is built locally and
 # nothing is installed: Jekyll is what Pages already runs, and a theme it
 # already ships costs one line.
-title: bindsmith
+title: Natigen Dart
 description: One config, six Flutter platforms.
 theme: jekyll-theme-primer
 exclude:

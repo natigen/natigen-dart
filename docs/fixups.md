@@ -46,7 +46,7 @@ for a rename, and rarely what you want for a threading annotation.
 
 ## Recipes
 
-**Hide a deprecated family.** Hiding keeps the symbol in `bindsmith dump` with
+**Hide a deprecated family.** Hiding keeps the symbol in `natigen-dart dump` with
 a marker saying a fixup hid it, so a reviewer can see the API was trimmed
 rather than never generated.
 
@@ -82,7 +82,7 @@ When you have read the implementation, say so:
 ```
 
 **Acknowledge a marker you have reviewed.** `ack` removes the verify markers
-from one symbol and nothing else, which is what stops `bindsmith verify`
+from one symbol and nothing else, which is what stops `natigen-dart verify`
 failing on it. Use it per symbol, never with a broad glob — the markers are the
 only record that a translation was inexact, and a pattern like `symbol: "*"`
 with `ack: true` silently discards every one of them.

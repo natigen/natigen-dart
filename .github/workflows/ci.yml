@@ -48,15 +48,15 @@ jobs:
         run: choco install llvm --no-progress -y
       - run: dart pub get
       - run: npm ci
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - run: dart format --output=none --set-exit-if-changed packages fixtures
       - run: dart analyze --fatal-infos
       - run: dart test
-        working-directory: packages/bindsmith_runtime
+        working-directory: packages/natigen_dart_runtime
       - run: dart test
-        working-directory: packages/bindsmith
+        working-directory: packages/natigen_dart
       - run: node --test
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - name: generated fixtures compile
         run: dart analyze --fatal-infos fixtures
       - name: Release artefacts
@@ -75,10 +75,10 @@ jobs:
           sdk: 3.14.0
       - run: dart pub get
       - run: dart pub global activate pana
-      - name: pana bindsmith
-        run: dart pub global run pana --no-warning --exit-code-threshold 140 packages/bindsmith
-      - name: pana bindsmith_runtime
-        run: dart pub global run pana --no-warning --exit-code-threshold 140 packages/bindsmith_runtime
+      - name: pana natigen_dart
+        run: dart pub global run pana --no-warning --exit-code-threshold 140 packages/natigen_dart
+      - name: pana natigen_dart_runtime
+        run: dart pub global run pana --no-warning --exit-code-threshold 140 packages/natigen_dart_runtime
 
   examples:
     permissions:

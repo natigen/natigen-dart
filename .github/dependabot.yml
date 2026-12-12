@@ -8,8 +8,8 @@ updates:
     # The members of the pub workspace; the root pubspec.yaml declares no
     # dependencies of its own.
     directories:
-      - /packages/bindsmith
-      - /packages/bindsmith_runtime
+      - /packages/natigen_dart
+      - /packages/natigen_dart_runtime
       - /fixtures
     schedule:
       interval: weekly
@@ -24,7 +24,7 @@ updates:
         update-types: [minor, patch]
 
   - package-ecosystem: npm
-    directory: /packages/bindsmith/tool/ts_sidecar
+    directory: /packages/natigen_dart/tool/ts_sidecar
     schedule:
       interval: weekly
     commit-message:

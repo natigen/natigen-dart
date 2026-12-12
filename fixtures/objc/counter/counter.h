@@ -1,4 +1,4 @@
-// Fixture for the bindsmith ObjC driver: one interface with properties, a
+// Fixture for the Natigen Dart ObjC driver: one interface with properties, a
 // class method, a designated initializer, a completion handler and an
 // NSError** out-parameter, plus a protocol and a category.
 

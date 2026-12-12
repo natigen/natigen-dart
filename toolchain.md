@@ -22,7 +22,7 @@ Project programs and direct packages from the manifests. Versions in `pubspec.ya
 
 ## pub
 
-### `packages/bindsmith` (CLI + drivers)
+### `packages/natigen_dart` (CLI + drivers)
 
 | Package | Pin | Where | Source | Why it's here |
 | --- | --- | --- | --- | --- |
@@ -34,10 +34,10 @@ Project programs and direct packages from the manifests. Versions in `pubspec.ya
 | dbus | ^0.7.15 | locally | https://pub.dev/packages/dbus | D-Bus driver (P5-4) |
 | analyzer | ^14.3.0 | locally | https://pub.dev/packages/analyzer | Read-back of generated Dart signatures |
 | args | ^2.7.0 | locally | https://pub.dev/packages/args | CLI (`CommandRunner`) |
-| yaml | ^3.1.0 | locally | https://pub.dev/packages/yaml | `bindsmith.yaml` / lockfile |
+| yaml | ^3.1.0 | locally | https://pub.dev/packages/yaml | `natigen_dart.yaml` / lockfile |
 | dart_style | ^3.1.0 | locally | https://pub.dev/packages/dart_style | Format emitted Dart |
 | path | ^1.9.0 | locally | https://pub.dev/packages/path | Path helpers |
-| crypto | ^3.0.7 | locally | https://pub.dev/packages/crypto | sha256 in `bindsmith.lock` |
+| crypto | ^3.0.7 | locally | https://pub.dev/packages/crypto | sha256 in `natigen_dart.lock` |
 | archive | ^4.2.0 | locally | https://pub.dev/packages/archive | `.aar` / `.zip` unpacking (Maven, npm, NuGet) |
 | xml | ^7.0.1 | locally | https://pub.dev/packages/xml | Maven POM parsing |
 | package_config | ^3.0.0 | locally | https://pub.dev/packages/package_config | `package:jni` lookup before jnigen `exit(1)` |
@@ -56,7 +56,7 @@ Project programs and direct packages from the manifests. Versions in `pubspec.ya
 | code_assets | ^2.0.0 | locally | https://pub.dev/packages/code_assets | Type-check emitted `hook/build.dart` |
 | native_toolchain_c | ^0.19.4 | locally | https://pub.dev/packages/native_toolchain_c | Type-check C hook template (P5-5) |
 | native_toolchain_cmake | ^0.3.2 | locally | https://pub.dev/packages/native_toolchain_cmake | Type-check CMake hook template (P5-5) |
-| bindsmith_runtime | ^0.1.0 | locally | https://pub.dev/packages/bindsmith_runtime | Runtime annotations in generated code |
+| natigen_dart_runtime | ^0.1.0 | locally | https://pub.dev/packages/natigen_dart_runtime | Runtime annotations in generated code |
 
 ### JVM probe (not in workspace — jni needs Flutter SDK)
 

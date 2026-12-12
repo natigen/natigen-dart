@@ -1,8 +1,8 @@
-# bindsmith site (Jaspr static)
+# Natigen Dart site (Jaspr static)
 
-Static marketing landing for **bindsmith**, built with [Jaspr](https://docs.jaspr.site/) in **static** (SSG) mode.
+Static marketing landing for **Natigen Dart**, built with [Jaspr](https://docs.jaspr.site/) in **static** (SSG) mode.
 
-This is **not** Hugo. Sibling Listepo sites (ketch / cox / rtok) use Hugo; bindsmith uses Jaspr so the landing can stay in Dart and ship plain HTML/CSS to GitHub Pages.
+This is **not** Hugo. Sibling Listepo sites (ketch / cox / rtok) use Hugo; Natigen Dart uses Jaspr so the landing can stay in Dart and ship plain HTML/CSS to GitHub Pages.
 
 ## Layout
 
@@ -46,7 +46,7 @@ Base URL: `https://pyrlyn.dev/bindsmith/` (GitHub Pages is no longer used)
 3. Tweak layout in **`web/styles/landing.css`** — avoid heavy Dart styling.
 4. Screenshots for the PR still belong under **`docs/assets/landing-v1/`** (not auto-generated here).
 
-Light/dark: FOUC-safe toggle cycles **system → light → dark** (`localStorage["bindsmith-theme"]`), sets `data-theme` on `<html>`. CSS tokens honor light, dark, and system (`prefers-color-scheme`). Boot script in `lib/main.server.dart`; logic in `web/js/theme.js`.
+Light/dark: FOUC-safe toggle cycles **system → light → dark** (`localStorage["natigen-dart-theme"]`), sets `data-theme` on `<html>`. CSS tokens honor light, dark, and system (`prefers-color-scheme`). Boot script in `lib/main.server.dart`; logic in `web/js/theme.js`.
 
 ## Deploy
 

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.listepo.bindsmith.androidx_biometric_example"
+    namespace = "io.github.natigen.dart.androidx_biometric_example"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.listepo.bindsmith.androidx_biometric_example"
+        applicationId = "io.github.natigen.dart.androidx_biometric_example"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

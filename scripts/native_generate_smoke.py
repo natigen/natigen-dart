@@ -40,12 +40,12 @@ def main() -> int:
     if not dart:
         print("dart not found on PATH", file=sys.stderr)
         return 2
-    with tempfile.TemporaryDirectory(prefix="bindsmith_smoke_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="natigen_dart_smoke_") as tmp:
         tmp = Path(tmp)
         bundle = tmp / "bundle"
         subprocess.run(
-            [dart, "build", "cli", "-t", "bin/bindsmith.dart", "-o", str(bundle)],
-            cwd=ROOT / "packages" / "bindsmith",
+            [dart, "build", "cli", "-t", "bin/natigen_dart.dart", "-o", str(bundle)],
+            cwd=ROOT / "packages" / "natigen-dart",
             check=True,
         )
         project = tmp / "project"
@@ -54,14 +54,14 @@ def main() -> int:
         (project / "pubspec.yaml").write_text(
             "name: smoke_bind\nenvironment: {sdk: ^3.13.0}\n"
         )
-        (project / "bindsmith.yaml").write_text(
+        (project / "natigen_dart.yaml").write_text(
             CONFIG.format(platform=host_platform())
         )
         # A clean PATH with no `dart`: the native binary must not need one.
         env = dict(os.environ, PATH=os.pathsep.join(["/usr/bin", "/bin"]))
         try:
             result = subprocess.run(
-                [str(bundle / "bundle" / "bin" / "bindsmith"), "generate"],
+                [str(bundle / "bundle" / "bin" / "natigen-dart"), "generate"],
                 cwd=project,
                 env=env,
                 timeout=timeout,

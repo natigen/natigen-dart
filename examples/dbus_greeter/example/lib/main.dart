@@ -13,7 +13,7 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('dbus_greeter')),
-      body: const Center(child: Text('D-Bus Greeter via bindsmith')),
+      body: const Center(child: Text('D-Bus Greeter via Natigen Dart')),
     );
   }
 }

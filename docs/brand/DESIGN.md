@@ -1,10 +1,10 @@
-# bindsmith — Design System
+# Natigen Dart — Design System
 
 ## Overview
 
-**bindsmith** generates Flutter bindings from one YAML to six platforms. The brand mark is a **flat Swiss army knife** (multi-tool) on an ink rounded-square tile in copper `#C87941` / amber `#E8A05C` on ink `#1A1C1F` — metaphor: one multi-tool for multi-platform bindings. Geometry is tight (even tool widths, optical balance) so the mark stays readable at 16px favicon and 64px tile. Not a B monogram, not FAB+braces, not chevron/pips, not a Flutter/Dart logo.
+**Natigen Dart** generates Flutter bindings from one YAML to six platforms. The brand mark is a **flat Swiss army knife** (multi-tool) on an ink rounded-square tile in copper `#C87941` / amber `#E8A05C` on ink `#1A1C1F` — metaphor: one multi-tool for multi-platform bindings. Geometry is tight (even tool widths, optical balance) so the mark stays readable at 16px favicon and 64px tile. Not a B monogram, not FAB+braces, not chevron/pips, not a Flutter/Dart logo.
 
-Visual direction: **Material 3 first** (tonal surfaces, calm actions — **exactly one Filled primary + one Text secondary**, calm AppBar over hero, FilterChips, outlined Card variant, NavigationBar pill, snackbar tip, surface-container ladder, 4/8pt rhythm, radius 12/16/28). Hero sits on a **terminal `bindsmith generate`** card (mono grid, status line, copper success ticks) with a light/dark scrim for AA contrast. Copper is the seed / primary. Flutter/Dart azure is **secondary only**. Theme cycle **system → light → dark** via `bindsmith-theme` must keep working.
+Visual direction: **Material 3 first** (tonal surfaces, calm actions — **exactly one Filled primary + one Text secondary**, calm AppBar over hero, FilterChips, outlined Card variant, NavigationBar pill, snackbar tip, surface-container ladder, 4/8pt rhythm, radius 12/16/28). Hero sits on a **terminal `natigen-dart generate`** card (mono grid, status line, copper success ticks) with a light/dark scrim for AA contrast. Copper is the seed / primary. Flutter/Dart azure is **secondary only**. Theme cycle **system → light → dark** via `natigen-dart-theme` must keep working.
 
 ## Material 3 color roles
 
@@ -61,7 +61,7 @@ Legacy `--bs-accent*` / `--bs-surface-*` aliases map onto these roles.
 - **Snackbar tip:** inverse-surface strip under AppBar (optional)
 - **AppBar:** sticky surface-bright, denser ~64px, avatar + icon actions + theme
 - **NavigationBar:** surface-container; selected **M3 pill** (secondary-container)
-- **Theme toggle:** system → light → dark (`bindsmith-theme`)
+- **Theme toggle:** system → light → dark (`natigen-dart-theme`)
 
 ## Logo
 

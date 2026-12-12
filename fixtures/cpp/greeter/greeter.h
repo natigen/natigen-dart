@@ -1,10 +1,10 @@
 // A small C++ API, in the shapes a C shim has to flatten.
 //
-// bindsmith does not parse C++ (see plan.md §1). This header exists so the
+// Natigen Dart does not parse C++ (see plan.md §1). This header exists so the
 // generated `extern "C"` shim has something real to compile against, and so
 // the C driver has a header it can actually bind.
-#ifndef BINDSMITH_FIXTURE_GREETER_H_
-#define BINDSMITH_FIXTURE_GREETER_H_
+#ifndef NATIGEN_DART_FIXTURE_GREETER_H_
+#define NATIGEN_DART_FIXTURE_GREETER_H_
 
 #include <string>
 #include <vector>
@@ -42,4 +42,4 @@ class Greeter {
 
 }  // namespace greeter
 
-#endif  // BINDSMITH_FIXTURE_GREETER_H_
+#endif  // NATIGEN_DART_FIXTURE_GREETER_H_

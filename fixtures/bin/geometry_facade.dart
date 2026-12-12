@@ -7,14 +7,14 @@
 /// against a real `libgeometry`, built from `fixtures/c/geometry/geometry.c`.
 ///
 /// Usage: `dart run fixtures/bin/geometry_facade.dart <path to libgeometry>`.
-/// Run by `packages/bindsmith/test/emit/facade_c_test.dart`, which builds the
+/// Run by `packages/natigen_dart/test/emit/facade_c_test.dart`, which builds the
 /// library first and skips where no C compiler is available.
 library;
 
 import 'dart:ffi';
 import 'dart:io';
 
-import 'package:bindsmith_fixtures/generated/geometry/geometry_facade.g.dart';
+import 'package:natigen_dart_fixtures/generated/geometry/geometry_facade.g.dart';
 
 void main(List<String> args) {
   if (args.length != 1) {

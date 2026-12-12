@@ -13,7 +13,7 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('chartjs_web')),
-      body: Center(child: Text('Chart.js via bindsmith')),
+      body: Center(child: Text('Chart.js via Natigen Dart')),
     );
   }
 }

@@ -1,4 +1,4 @@
-# bindsmith landing v1 — screenshots + icons
+# Natigen Dart landing v1 — screenshots + icons
 
 Polish pass on the locked **flat Swiss army knife** mark + **terminal generate** hero.
 Captured from local Jaspr static build (`site/build/jaspr`) via Chrome CDP.
@@ -33,7 +33,7 @@ Desktop ~1440×900; mobile ~390×844 @2x.
 `generate` `platforms` `verify` `doctor` `yaml` `flutter` `init` `watch` `schema` `resolve` `dump` `explain`
 SVG sources: `icons/*.svg`
 
-Theme storage key: `bindsmith-theme` (system → light → dark).
+Theme storage key: `natigen-dart-theme` (system → light → dark).
 Brand SSOT: `docs/brand/` (`DESIGN.md`, `tokens.css`, SVGs).
 Logo concept: **flat Swiss army knife / multi-tool** (copper + ink) — multi-platform bindings metaphor.
 Hero: `site/web/images/hero-terminal.{png,svg}` with scrim for AA contrast; copper success ticks.

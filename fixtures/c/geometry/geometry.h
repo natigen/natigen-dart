@@ -1,4 +1,4 @@
-// bindsmith fixture: a small C API exercising every construct the C driver
+// Natigen Dart fixture: a small C API exercising every construct the C driver
 // maps — structs (by value and by pointer), an opaque handle, an enum, a
 // typedef, a function-pointer callback, a global, macros and a variadic
 // function. Kept ANSI-C so any libclang can parse it without flags.

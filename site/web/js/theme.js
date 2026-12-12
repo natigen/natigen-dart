@@ -1,9 +1,9 @@
-/*! bindsmith theme toggle — cycles system → light → dark.
+/*! Natigen Dart theme toggle — cycles system → light → dark.
    Boot snippet in main.server.dart applies theme before paint (FOUC-safe).
-   Persist key: localStorage["bindsmith-theme"] = "system" | "light" | "dark"
+   Persist key: localStorage["natigen-dart-theme"] = "system" | "light" | "dark"
 */
 (function () {
-  const KEY = "bindsmith-theme";
+  const KEY = "natigen-dart-theme";
   const ORDER = ["system", "light", "dark"];
 
   function stored() {
@@ -58,7 +58,7 @@
     apply(next);
   }
 
-  window.__bindsmithTheme = { apply, cycle, resolve, KEY };
+  window.__natigenDartTheme = { apply, cycle, resolve, KEY };
 
   document.addEventListener("DOMContentLoaded", () => {
     apply(stored() || "system");

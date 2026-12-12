@@ -1,6 +1,6 @@
-# bindsmith
-https://github.com/listepo/bindsmith
-One bindsmith.yaml, six Flutter platforms. Generates Dart bindings for native APIs by driving official generators (ffigen, swiftgen, jnigen, winmd, dart-dbus) plus a TypeScript .d.ts driver, unified IR, review markers, one cross-platform facade.
+# Natigen Dart
+https://github.com/natigen/natigen-dart
+One natigen_dart.yaml, six Flutter platforms. Generates Dart bindings for native APIs by driving official generators (ffigen, swiftgen, jnigen, winmd, dart-dbus) plus a TypeScript .d.ts driver, unified IR, review markers, one cross-platform facade.
 
 | # | Status | Priority | Complexity | Readiness | Agent |
 | --- | --- | --- | --- | --- | --- |
@@ -24,19 +24,19 @@ Only the raw binding is affected: the IR and the facade already take Swift docs 
 2. **Open the issue** on dart-lang/native, labelled swift2objc, with that evidence. Propose: parse `docComment.lines[].text` in the symbol-graph parser, keep it on the AST declarations, and write it as `///` above each generated wrapper declaration. Offer the PR, and link the issue from this row.
 3. **When a swift2objc release carries it:** bump the pin (P0-4) and cite pub.dev in the commit message; regenerate the Swift goldens with `UPDATE_GOLDENS=1` and check the binding carries the Swift text; keep `_withDocs` (it only fills docs that are still empty, so it becomes a no-op rather than a conflict); remove the Swift caveat from `AGENTS.md` (Style → documentation bullet) and from `docs/platforms.md` (Documentation). Checked pub.dev on 2026-10-19: the latest release is 0.3.1 (published 2026-10-01). Its changelog entry is "Documentation updates." The word `docComment` does not appear in that release's `lib/`. 0.3.0, which the 2026-09-19 note was written against, is the same on this point.
 
-Done when `swift.g.dart` documents `GreeterWrapper` and its members with the Swift text, and no bindsmith code rewrites upstream output. The raw binding will carry swiftc's Doxygen rendering of that text (`<code>` for inline code), which is the header ffigen is given. Until upstream ships, the row stays open with the issue link; nothing local stands in for it.
+Done when `swift.g.dart` documents `GreeterWrapper` and its members with the Swift text, and no Natigen Dart code rewrites upstream output. The raw binding will carry swiftc's Doxygen rendering of that text (`<code>` for inline code), which is the header ffigen is given. Until upstream ships, the row stays open with the issue link; nothing local stands in for it.
 
 ### P8-3. Release and publish
 
-Release engineering: `dart pub publish` for `bindsmith` and `bindsmith_runtime`; GitHub Release with `dart compile exe` binaries built natively per OS (cross-compile only targets Linux); Homebrew tap formula; `pana` score target ≥ 140; CHANGELOG; version policy: bindsmith minor bump per upstream generator major. Telemetry: none. Issue templates ask for `bindsmith doctor --json` output.
+Release engineering: `dart pub publish` for `natigen-dart` and `natigen_dart_runtime`; GitHub Release with `dart compile exe` binaries built natively per OS (cross-compile only targets Linux); Homebrew tap formula; `pana` score target ≥ 140; CHANGELOG; version policy: Natigen Dart minor bump per upstream generator major. Telemetry: none. Issue templates ask for `natigen-dart doctor --json` output.
 
 Depends on P8-1. Do not `pub publish` until asked. Done when packages are published and the release artefacts above exist.
 
-Plan (Cursor / grok 4.6): artefacts only, no `pub publish`. 1. CHANGELOG.md on both packages + version policy in docs/upgrading.md. 2. Issue templates that ask for `bindsmith doctor --json`. 3. GitHub Release workflow: native `dart compile exe` per OS. 4. Homebrew formula generator (tap push stays creator). 5. pana ≥ 140 in CI (160/160 for both packages, pana 0.23.19, 2026-10-19). `dart pub publish --dry-run` warned on the JVM and facade test goldens that import `package:jni`, `package:objective_c`, and `package:bindsmith_runtime`. None of those can be declared here (`jni` needs Flutter; the runtime cannot be a path dependency of a published package). They are listed in `packages/bindsmith/.pubignore`, and `tests/publish_dry_run.py` fails if either package dry-run is not clean. Leave the row open until the creator asks to publish. Do not tag and do not upload a GitHub Release from this row.
+Plan (Cursor / grok 4.6): artefacts only, no `pub publish`. 1. CHANGELOG.md on both packages + version policy in docs/upgrading.md. 2. Issue templates that ask for `natigen-dart doctor --json`. 3. GitHub Release workflow: native `dart compile exe` per OS. 4. Homebrew formula generator (tap push stays creator). 5. pana ≥ 140 in CI (160/160 for both packages, pana 0.23.19, 2026-10-19). `dart pub publish --dry-run` warned on the JVM and facade test goldens that import `package:jni`, `package:objective_c`, and `package:natigen_dart_runtime`. None of those can be declared here (`jni` needs Flutter; the runtime cannot be a path dependency of a published package). They are listed in `packages/natigen_dart/.pubignore`, and `tests/publish_dry_run.py` fails if either package dry-run is not clean. Leave the row open until the creator asks to publish. Do not tag and do not upload a GitHub Release from this row.
 
 ## Reference
 
-`bindsmith` is a Dart command-line tool that reads one config (`bindsmith.yaml`) describing a native API and generates Dart bindings for the six Flutter platforms, plus a unified Dart facade with platform dispatch, native "slim" wrappers where direct binding is impossible, and the build glue (`hook/build.dart`, podspec/SwiftPM, Gradle, `web/index.html` snippets).
+`natigen-dart` is a Dart command-line tool that reads one config (`natigen_dart.yaml`) describing a native API and generates Dart bindings for the six Flutter platforms, plus a unified Dart facade with platform dispatch, native "slim" wrappers where direct binding is impossible, and the build glue (`hook/build.dart`, podspec/SwiftPM, Gradle, `web/index.html` snippets).
 
 It does not implement parsers or FFI itself. It orchestrates the official generators through their Dart library APIs and adds what none of them has: one config for all platforms, a unified intermediate representation (IR) with fixup passes, review markers, dependency resolution with a lockfile, and a verification matrix.
 
@@ -64,12 +64,12 @@ Out of scope for v1: C++ parsing (emit an `extern "C"` shim instead), macros, GU
 Pub workspace (Dart ≥ 3.6). Two publishable packages, one fixtures package.
 
 ```
-bindsmith/
+natigen-dart/
   pubspec.yaml                 # workspace root
   AGENTS.md  (CLAUDE.md -> AGENTS.md)
   packages/
-    bindsmith/                 # CLI + drivers + IR + passes + emitters
-      bin/bindsmith.dart
+    natigen_dart/                 # CLI + drivers + IR + passes + emitters
+      bin/natigen_dart.dart
       lib/src/cli/             # commands: init, doctor, resolve, generate, verify, diff, watch, explain, dump
       lib/src/config/          # yaml → typed model, schema export
       lib/src/ir/              # Decl, TypeDecl, Member, TypeRef, Marker
@@ -78,10 +78,10 @@ bindsmith/
       lib/src/emit/            # platform files, facade, native wrappers, build glue
       lib/src/deps/            # maven, cocoapods/swiftpm, npm, nuget, pkg-config, lockfile
       lib/src/verify/          # analyze, compile matrix runner, golden compare
-      schema/bindsmith.schema.json
+      schema/natigen_dart.schema.json
       tool/ts_sidecar/         # node script: .d.ts → declarations JSON (TypeScript Compiler API)
       test/                    # unit + golden
-    bindsmith_runtime/         # tiny: @BindsmithVerify, platform dispatch helpers, error mapping
+    natigen_dart_runtime/         # tiny: @NatigenDartVerify, platform dispatch helpers, error mapping
   fixtures/                    # workspace package; inputs per driver, generated output under lib/generated/
     c/geometry/                # header + impl
     objc/Greeter/              # small ObjC framework
@@ -94,14 +94,14 @@ bindsmith/
   docs/                        # research (EN + RU), ADRs, research-raw
 ```
 
-Rules: `bindsmith_runtime` has no dependency on the generator. Generated code depends only on `bindsmith_runtime`, `ffi`, `objective_c`, `jni`, `web`/`dart:js_interop` as appropriate. `lints/recommended` plus `analysis_options.yaml` with `strict-casts`, `strict-inference`, `strict-raw-types`.
+Rules: `natigen_dart_runtime` has no dependency on the generator. Generated code depends only on `natigen_dart_runtime`, `ffi`, `objective_c`, `jni`, `web`/`dart:js_interop` as appropriate. `lints/recommended` plus `analysis_options.yaml` with `strict-casts`, `strict-inference`, `strict-raw-types`.
 
 ### Config and CLI contract
 
-#### `bindsmith.yaml`
+#### `natigen_dart.yaml`
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/listepo/bindsmith/main/packages/bindsmith/schema/bindsmith.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/natigen/natigen-dart/main/packages/natigen_dart/schema/natigen_dart.schema.json
 name: my_sdk                      # Dart package to generate into
 output: lib/src/generated
 facade:
@@ -159,21 +159,21 @@ verify:
 
 Semantics: `include` is a pull list (globs allowed). Nothing outside the pull list is emitted, including transitive types unless required for signatures (then emitted as opaque). `fixups` are applied in order after the driver produces IR. `inherit` copies a platform block.
 
-Escape hatch: `tool/bindsmith.dart` may construct the same model in Dart (`Bindsmith(config: ..., drivers: ...).run()`) for cases YAML cannot express (custom visitors). The YAML loader and the Dart API must produce the same `BindsmithConfig` object.
+Escape hatch: `tool/natigen_dart.dart` may construct the same model in Dart (`NatigenDart(config: ..., drivers: ...).run()`) for cases YAML cannot express (custom visitors). The YAML loader and the Dart API must produce the same `NatigenDartConfig` object.
 
 #### Commands
 
 | Command | Behavior | Exit code |
 |---|---|---|
-| `bindsmith init [--template c\|objc\|swift\|jvm\|dts]` | writes `bindsmith.yaml` with commented example, adds dev deps to pubspec | 0 |
-| `bindsmith doctor` | checks Dart/Flutter, libclang, Xcode + swiftc, JDK 17–21 + Android SDK, VS Build Tools, node ≥ 20, pkg-config; prints fix hints | 0 / 1 if a required toolchain for configured platforms is missing |
-| `bindsmith resolve` | fetches Maven/SwiftPM/CocoaPods/npm/NuGet inputs, writes `bindsmith.lock` (URL, version, sha256) | 0 / 2 on resolution failure |
-| `bindsmith dump [--platform]` | prints every symbol the drivers can see, in include-list syntax (jextract `--dump-includes` pattern) | 0 |
-| `bindsmith generate [--platform p] [--check]` | drivers → IR → passes → emitters; `--check` fails if output differs from disk (CI) | 0 / 3 on generation error / 4 on `--check` diff |
-| `bindsmith verify` | reads the committed generated code: fails on unresolved `@BindsmithVerify` (unless `markers: warn`), on a `size_budget` overrun, and when the io and web facades declare different public APIs. The compile matrix (`verify.compile`) belongs with the end-to-end matrix, since it needs the toolchains this command deliberately does not | 0 / 1 |
-| `bindsmith diff <old-lock>` | after bumping upstream generators or SDK versions: shows renamed/removed/added symbols, e.g. `Intent.new$2 → Intent.new$12` | 0 |
-| `bindsmith watch` | re-generate on header/config change (file watcher) | — |
-| `bindsmith explain <symbol>` | shows how a symbol was mapped: source decl, passes applied, fixups matched, output location | 0 |
+| `natigen-dart init [--template c\|objc\|swift\|jvm\|dts]` | writes `natigen_dart.yaml` with commented example, adds dev deps to pubspec | 0 |
+| `natigen-dart doctor` | checks Dart/Flutter, libclang, Xcode + swiftc, JDK 17–21 + Android SDK, VS Build Tools, node ≥ 20, pkg-config; prints fix hints | 0 / 1 if a required toolchain for configured platforms is missing |
+| `natigen-dart resolve` | fetches Maven/SwiftPM/CocoaPods/npm/NuGet inputs, writes `natigen_dart.lock` (URL, version, sha256) | 0 / 2 on resolution failure |
+| `natigen-dart dump [--platform]` | prints every symbol the drivers can see, in include-list syntax (jextract `--dump-includes` pattern) | 0 |
+| `natigen-dart generate [--platform p] [--check]` | drivers → IR → passes → emitters; `--check` fails if output differs from disk (CI) | 0 / 3 on generation error / 4 on `--check` diff |
+| `natigen-dart verify` | reads the committed generated code: fails on unresolved `@NatigenDartVerify` (unless `markers: warn`), on a `size_budget` overrun, and when the io and web facades declare different public APIs. The compile matrix (`verify.compile`) belongs with the end-to-end matrix, since it needs the toolchains this command deliberately does not | 0 / 1 |
+| `natigen-dart diff <old-lock>` | after bumping upstream generators or SDK versions: shows renamed/removed/added symbols, e.g. `Intent.new$2 → Intent.new$12` | 0 |
+| `natigen-dart watch` | re-generate on header/config change (file watcher) | — |
+| `natigen-dart explain <symbol>` | shows how a symbol was mapped: source decl, passes applied, fixups matched, output location | 0 |
 
 Logging via `mason_logger` (levels, progress). Machine-readable `--json` for `doctor`, `dump`, `diff`.
 
@@ -189,7 +189,7 @@ class Marker { MarkerKind kind /* verify, todo, dropped */; String reason; }
 
 Every driver produces `List<Decl>` for its platform. Passes are pure functions `List<Decl> → List<Decl>` and are unit-tested in isolation with small hand-built IR. Emitters consume IR only; they never look at driver internals.
 
-The Dart facade is synthesized from the per-platform IR by name matching within `facade.groups` (config) or automatically when a symbol exists on all configured platforms with compatible shapes; mismatches produce `@BindsmithVerify('shape differs on ios vs android')`.
+The Dart facade is synthesized from the per-platform IR by name matching within `facade.groups` (config) or automatically when a symbol exists on all configured platforms with compatible shapes; mismatches produce `@NatigenDartVerify('shape differs on ios vs android')`.
 
 ### Complexity scale
 
@@ -226,17 +226,17 @@ Complexity codes refer to the scale above.
 
 #### Phase 0 — Skeleton and decision records — C2
 
-Acceptance: `dart pub get` at root resolves (done); CI green on three OSes; `bindsmith --help` prints commands.
+Acceptance: `dart pub get` at root resolves (done); CI green on three OSes; `natigen-dart --help` prints commands.
 
 #### Phase 1 — Config, IR, first vertical slice: C driver — C4
 
-Acceptance: `bindsmith generate --platform linux` on the fixture produces compiling Dart on ubuntu and macOS; golden test passes; config errors are actionable.
+Acceptance: `natigen-dart generate --platform linux` on the fixture produces compiling Dart on ubuntu and macOS; golden test passes; config errors are actionable.
 
 Facts to respect: ffigen only parses C and Objective-C; needs libclang (`doctor` must locate it: Xcode CLT on macOS, `libclang-dev` on Linux, LLVM on Windows). YAML config in ffigen is deprecated; do not generate `ffigen.yaml`.
 
 #### Phase 2 — Apple: Objective-C and Swift drivers (macOS runner) — C4
 
-Acceptance: fixtures bind and run under `dart test` on macOS; Swift-only members appear in `bindsmith dump` as dropped with reasons; generated podspec passes `pod lib lint --quick` on the example.
+Acceptance: fixtures bind and run under `dart test` on macOS; Swift-only members appear in `natigen-dart dump` as dropped with reasons; generated podspec passes `pod lib lint --quick` on the example.
 
 Facts: swiftgen 0.2.0 and swift2objc 0.3.0 are experimental — wrap every call in an adapter class so breaking changes touch one file; commit both `.g.dart` and `.m` (roszkowski.dev lesson).
 
@@ -290,16 +290,16 @@ Acceptance: all five examples build in CI (`flutter build` per platform availabl
 
 | Risk | Mitigation |
 |---|---|
-| Upstream API churn (ffigen 22 rewrite, jnigen 1.0 rename, swiftgen 0.x) | adapters per driver, contract tests, one-major caret pins, `bindsmith diff` for users |
+| Upstream API churn (ffigen 22 rewrite, jnigen 1.0 rename, swiftgen 0.x) | adapters per driver, contract tests, one-major caret pins, `natigen-dart diff` for users |
 | swiftgen instability | wrapper path (Phase 7) is the fallback for anything swiftgen cannot bridge |
 | `.d.ts` semantics | subset + markers; track `js_interop_gen`; never silently drop |
-| Heavy toolchains | `doctor` with exact fix commands; CI images documented; `resolve` caches under `.dart_tool/bindsmith/` |
+| Heavy toolchains | `doctor` with exact fix commands; CI images documented; `resolve` caches under `.dart_tool/natigen_dart/` |
 | Scope creep across six platforms | phases are independently shippable; publish after step 4 of the execution order as `0.x` with C + Web + JVM |
 | Macros and C++ | documented non-goal; shim generator |
 
 ### Definition of "best in class" (what reviewers should check at the end)
 
-1. One `bindsmith.yaml` produces bindings for all six platforms and a facade whose public API is identical everywhere.
+1. One `natigen_dart.yaml` produces bindings for all six platforms and a facade whose public API is identical everywhere.
 2. Every unsupported construct is visible: in `dump`, as a marker in code, and in `verify` output. No silent drops.
 3. Generation is reproducible from the lockfile on a clean CI machine, offline after `resolve`.
 4. Upstream bumps are explainable via `diff`; renamed overloads never surprise users.

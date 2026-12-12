@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The one place a bindsmith release version is decided (bump.yml runs it).
+# The one place a Natigen Dart release version is decided (bump.yml runs it).
 #
 #   scripts/release.sh [patch|minor|major] [--dry-run|--local]
 #
@@ -7,7 +7,7 @@
 #   --dry-run  print the version that would be released; change nothing
 #   --local    make the version commit and stop (what bump.yml runs)
 #
-# The version in packages/bindsmith/pubspec.yaml is the version to release; it
+# The version in packages/natigen_dart/pubspec.yaml is the version to release; it
 # is raised (scripts/bump_version.dart) only when `v<version>` is already
 # tagged, and both pubspecs move together. Never pushes, never tags: bump.yml
 # lands the commit through a pull request with green checks, then tags the
@@ -31,7 +31,7 @@ case "$mode" in
   *) echo "unknown option: $mode" >&2; exit 2 ;;
 esac
 
-pubspecs=(packages/bindsmith/pubspec.yaml packages/bindsmith_runtime/pubspec.yaml)
+pubspecs=(packages/natigen_dart/pubspec.yaml packages/natigen_dart_runtime/pubspec.yaml)
 current="$(awk '/^version: / { print $2; exit }' "${pubspecs[0]}")"
 [ -n "$current" ] || { echo "no version in ${pubspecs[0]}" >&2; exit 1; }
 

@@ -1,16 +1,16 @@
-<h1><img src="docs/assets/landing-v1/icons/logo.svg" width="32" height="32" alt="" align="absmiddle"> bindsmith</h1>
+<h1><img src="docs/assets/landing-v1/icons/logo.svg" width="32" height="32" alt="" align="absmiddle"> Natigen Dart</h1>
 
-One `bindsmith.yaml`, six Flutter platforms. `bindsmith` generates Dart bindings for native APIs on Android, iOS, macOS, Windows, Linux and Web by driving the official generators through their library APIs (ffigen, swiftgen, jnigen, winmd, dart-dbus) and adding a TypeScript `.d.ts` driver for Web, a unified IR with fixup passes, review markers for everything that could not be mapped, and one cross-platform facade over the lot.
+One `natigen_dart.yaml`, six Flutter platforms. `natigen-dart` generates Dart bindings for native APIs on Android, iOS, macOS, Windows, Linux and Web by driving the official generators through their library APIs (ffigen, swiftgen, jnigen, winmd, dart-dbus) and adding a TypeScript `.d.ts` driver for Web, a unified IR with fixup passes, review markers for everything that could not be mapped, and one cross-platform facade over the lot.
 
 Work in progress: the drivers, the IR, the passes and the emitters are in place; the command line generates for the C and Objective-C drivers so far. `plan.md` tracks the rest.
 
 ## Getting started
 
 ```bash
-dart run bindsmith doctor        # what this machine is missing, and how to install it
-dart run bindsmith init          # writes bindsmith.yaml + bindsmith.schema.json
-dart run bindsmith generate      # drivers → IR → passes → bindings + facade + hook/build.dart
-dart run bindsmith verify        # what in the generated code still needs a human
+dart run natigen_dart doctor        # what this machine is missing, and how to install it
+dart run natigen_dart init          # writes natigen_dart.yaml + natigen_dart.schema.json
+dart run natigen_dart generate      # drivers → IR → passes → bindings + facade + hook/build.dart
+dart run natigen_dart verify        # what in the generated code still needs a human
 ```
 
 Every command, exit codes and the CI checks: [docs/commands.md](docs/commands.md).
@@ -18,7 +18,7 @@ Every command, exit codes and the CI checks: [docs/commands.md](docs/commands.md
 ## Configuration
 
 ```yaml
-# yaml-language-server: $schema=bindsmith.schema.json
+# yaml-language-server: $schema=natigen_dart.schema.json
 name: my_sdk
 output: lib/src/generated       # under lib/, so every binding has a package: URI
 facade:
@@ -37,7 +37,7 @@ platforms:
     include: { types: ["EXAMPLE*"] }
 ```
 
-Nothing is bound that was not asked for, and nothing asked for disappears quietly: a declaration a driver could not map keeps a marker saying why, which `dump` prints and which `@BindsmithVerify` carries into the generated code. `bindsmith verify` fails while any of them is still there, so a marker has to be answered rather than scrolled past — either by fixing the binding, by deleting the annotation, or by an [`ack: true` fixup](docs/fixups.md). It needs no toolchain, which makes it the cheap gate to run on every push.
+Nothing is bound that was not asked for, and nothing asked for disappears quietly: a declaration a driver could not map keeps a marker saying why, which `dump` prints and which `@NatigenDartVerify` carries into the generated code. `natigen-dart verify` fails while any of them is still there, so a marker has to be answered rather than scrolled past — either by fixing the binding, by deleting the annotation, or by an [`ack: true` fixup](docs/fixups.md). It needs no toolchain, which makes it the cheap gate to run on every push.
 
 ## Repository
 

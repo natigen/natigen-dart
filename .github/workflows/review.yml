@@ -47,17 +47,17 @@ jobs:
           node-version: 26
       - run: dart pub get
       - run: npm ci
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - name: Fast checks
         run: |
           dart format --output=none --set-exit-if-changed packages fixtures
           dart analyze --fatal-infos
       - run: dart test
-        working-directory: packages/bindsmith_runtime
+        working-directory: packages/natigen_dart_runtime
       - run: dart test
-        working-directory: packages/bindsmith
+        working-directory: packages/natigen_dart
       - run: node --test
-        working-directory: packages/bindsmith/tool/ts_sidecar
+        working-directory: packages/natigen_dart/tool/ts_sidecar
       - name: Post result
         if: always()
         uses: actions/github-script@v9

@@ -1,5 +1,5 @@
 name: site
-description: bindsmith static landing (Jaspr SSG)
+description: Natigen Dart static landing (Jaspr SSG)
 version: 0.0.1
 
 environment:

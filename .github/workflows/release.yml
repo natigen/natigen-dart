@@ -25,11 +25,11 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            asset: bindsmith-macos-arm64
+            asset: natigen-dart-macos-arm64
           - os: ubuntu-latest
-            asset: bindsmith-linux-x64
+            asset: natigen-dart-linux-x64
           - os: windows-latest
-            asset: bindsmith-windows-x64.exe
+            asset: natigen-dart-windows-x64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -38,7 +38,7 @@ jobs:
           sdk: 3.14.0
       - run: dart pub get
       - name: Compile
-        run: dart compile exe packages/bindsmith/bin/bindsmith.dart -o ${{ matrix.asset }}
+        run: dart compile exe packages/natigen_dart/bin/natigen_dart.dart -o ${{ matrix.asset }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
