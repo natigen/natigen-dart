@@ -244,15 +244,27 @@ void main() {
       expect(unanswered.code, 1);
       expect(unanswered.err, contains('1 marker(s) still need a human'));
       expect(unanswered.err, contains('example_point is laid out'));
-      // `markers: warn` and not a fixup's `ack`: the facade emitter reads
-      // this marker to know the constructor lays out a dart:ffi struct, so
-      // acknowledging it (`example_point.*`) makes the facade stop compiling.
+      // The answer is an `ack` on the symbol, and verify stays strict. The
+      // marker is also what the facade emitter reads to lay the struct out,
+      // so after regenerating it must still compile (the analyze below).
+      expect(config.readAsStringSync(), isNot(contains('fixups:')));
       config.writeAsStringSync(
-        '${config.readAsStringSync()}verify: { markers: warn }\n',
+        '${config.readAsStringSync()}'
+        'fixups:\n'
+        '  - match: { symbol: "example_point.*" }\n'
+        '    ack: true\n',
       );
+      final regenerated = await _run(dir, ['generate']);
+      expect(regenerated.code, 0, reason: regenerated.err);
       final verify = await _run(dir, ['verify']);
       expect(verify.code, 0, reason: '${verify.out}\n${verify.err}');
-      expect(verify.err, contains('example_point is laid out'));
+      expect(verify.err, isNot(contains('example_point is laid out')));
+      expect(verify.out, isNot(contains('warned about')));
+      final explained = await _run(dir, ['explain', 'example_point']);
+      expect(
+        explained.out,
+        contains('acknowledged  example_point is laid out'),
+      );
 
       final get = await io.Process.run(io.Platform.resolvedExecutable, [
         'pub',

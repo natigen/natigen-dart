@@ -57,7 +57,7 @@ One entry per Flutter platform to generate for.
 | `hide` | boolean | — |
 | `threading` | string | One of `any`, `main`. |
 | `nullability` | [object](#fixupnullability) | — |
-| `ack` | boolean | A human reviewed this symbol: drop its verify markers. |
+| `ack` | boolean | A human reviewed this symbol: its verify markers are kept as acknowledged and no longer fail natigen-dart verify. |
 
 ## verify
 

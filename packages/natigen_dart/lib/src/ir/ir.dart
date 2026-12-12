@@ -50,7 +50,11 @@ enum Threading { any, main }
 enum Nullability { nonNull, nullable, unknown }
 
 /// Why a symbol needs attention. `dropped` means the symbol is not emitted.
-enum MarkerKind { verify, dropped, todo }
+/// `acknowledged` is a `verify` marker a human reviewed with an `ack` fixup: it
+/// stays in the IR, so `dump` and `explain` still say what was inexact and an
+/// emitter that reads a marker's reason still finds it, but it no longer
+/// becomes a `@NatigenDartVerify` and `natigen-dart verify` does not count it.
+enum MarkerKind { verify, dropped, todo, acknowledged }
 
 T _enumFromJson<T extends Enum>(List<T> values, Object? json) =>
     values.byName(json as String);

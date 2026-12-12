@@ -230,7 +230,9 @@ final _fixup = {
     },
     'ack': {
       'type': 'boolean',
-      'description': 'A human reviewed this symbol: drop its verify markers.',
+      'description':
+          'A human reviewed this symbol: its verify markers are kept as '
+          'acknowledged and no longer fail natigen-dart verify.',
     },
   },
 };

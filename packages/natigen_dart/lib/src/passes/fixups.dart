@@ -44,7 +44,9 @@ final class Fixup {
   /// Override the nullability of the return type.
   final Nullability? returns;
 
-  /// Remove verify markers: a human has reviewed this symbol.
+  /// Turn verify markers into acknowledged ones: a human has reviewed this
+  /// symbol. They are kept rather than removed, because some carry what an
+  /// emitter needs (`laidOutAs`, `disposedBy` for the C facade).
   final bool ack;
 
   bool appliesTo(Platform p) => platform == null || platform == p;
@@ -109,6 +111,8 @@ Member _applyToMember(Member m, Fixup fixup) => m.copyWith(
 
 List<Marker> _editMarkers(List<Marker> markers, Fixup fixup) => [
   for (final m in markers)
-    if (!(fixup.ack && m.kind == MarkerKind.verify)) m,
+    fixup.ack && m.kind == MarkerKind.verify
+        ? Marker(MarkerKind.acknowledged, m.reason)
+        : m,
   if (fixup.hide) Marker.dropped('hidden by fixup ${fixup.match}'),
 ];

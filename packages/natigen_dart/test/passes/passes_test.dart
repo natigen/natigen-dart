@@ -129,7 +129,8 @@ void main() {
       final connect = type.members[0];
       expect(connect.name, 'connectWithTimeout');
       expect(connect.returns.nullability, Nullability.nonNull);
-      expect(connect.markers, isEmpty, reason: 'ack removed verify marker');
+      // ack keeps the marker for dump and explain, only as acknowledged.
+      expect(connect.markers.map((m) => m.kind), [MarkerKind.acknowledged]);
       expect(dropped(type.members[1].markers), [
         'hidden by fixup Client.*Legacy*',
       ]);

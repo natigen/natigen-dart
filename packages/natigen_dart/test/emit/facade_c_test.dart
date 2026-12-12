@@ -59,6 +59,32 @@ void main() {
   TypeDecl type(String name) =>
       ir.whereType<TypeDecl>().singleWhere((d) => d.name == name);
 
+  test('ack silences the review markers and keeps what the emitter reads', () {
+    // `laidOutAs` and `disposedBy` are verify markers a reader should see and
+    // also what the emitter reads to write the struct constructor and the
+    // forwarding dispose; acknowledging them must not take either away.
+    final acked = runPasses(ir, [
+      fixupsPass([
+        for (final symbol in ['Point.*', 'GeometryScene.*'])
+          Fixup(match: SymbolPattern.parse(symbol), ack: true),
+      ]),
+    ]);
+    final ackedSource = _emit(acked)['geometry_facade_io.g.dart']!;
+    expect(ackedSource, containsCode('ffi.Struct.create<linux.Point>()'));
+    expect(
+      ackedSource,
+      containsCode('void dispose() => geometry_scene_free(this)'),
+    );
+    expect(source, contains("'linux: Point is laid out by"));
+    expect(ackedSource, isNot(contains("'linux: Point is laid out by")));
+    final ctor = acked
+        .whereType<TypeDecl>()
+        .singleWhere((d) => d.name == 'Point')
+        .members
+        .singleWhere((m) => m.kind == MemberKind.constructor);
+    expect(ctor.markers.single.kind, MarkerKind.acknowledged);
+  });
+
   test('goldens', () {
     for (final e in _emit(ir).entries) {
       expectGolden('$_facade/${e.key}', e.value);
