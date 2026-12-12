@@ -60,4 +60,4 @@ dart run natigen_dart verify
 
 - Repository: <https://github.com/natigen/natigen-dart>
 - Documentation: <https://github.com/natigen/natigen-dart/tree/main/docs>
-- License: your choice of GNU GPLv3 or a commercial license (see <https://github.com/natigen/natigen-dart#license>)
+- License: [Apache-2.0](https://github.com/natigen/natigen-dart/blob/main/LICENSE)

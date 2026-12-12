@@ -94,7 +94,4 @@ mise run test        # dart test (both packages) + node --test (sidecar)
 
 ## License
 
-You can use this project under **either** of the following licenses, at your choice:
-
-1. [GNU GPLv3](LICENSE): free for open source applications on any platform, including embedded systems.
-2. [Commercial license](PRICING.md): for proprietary applications, including embedded systems.
+Licensed under the [Apache License 2.0](LICENSE).
