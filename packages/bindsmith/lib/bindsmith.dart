@@ -39,3 +39,4 @@ export 'src/ir/ir.dart';
 export 'src/passes/fixups.dart';
 export 'src/passes/passes.dart';
 export 'src/verify/verify.dart';
+export 'src/worker/worker.dart';

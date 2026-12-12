@@ -208,8 +208,9 @@ Future<_Result> _runWithPackages(
     _root,
     'packages',
     'bindsmith',
-    'bin',
-    'bindsmith.dart',
+    'test',
+    'support',
+    'bindsmith_process.dart',
   );
   final result = await io.Process.run(
     io.Platform.resolvedExecutable,

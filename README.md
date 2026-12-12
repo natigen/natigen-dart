@@ -4,6 +4,35 @@ One `bindsmith.yaml`, six Flutter platforms. `bindsmith` generates Dart bindings
 
 Work in progress: the drivers, the IR, the passes and the emitters are in place; the command line generates for the C and Objective-C drivers so far. `plan.md` tracks the rest.
 
+## Worker mode (natigen-dart)
+
+This repository is the natigen-dart backend. It has **no command line of its own**:
+[natigen-cli](https://github.com/natigen/natigen-cli) is the only natigen CLI. It runs
+`natigen-dart --worker` (built from `packages/bindsmith/bin/natigen_dart.dart`), writes one JSON
+request to stdin and reads one JSON response from stdout; any other argument list exits 2.
+
+- The request is the configuration below as JSON, plus `contract_version` (1) and `base_dir`
+  (absolute, forward slashes). JSON is YAML, so it goes through the same schema checks as
+  `bindsmith.yaml`; `facade`, `fixups` and `verify` are all supported.
+- Generation runs in a scratch directory; nothing under `base_dir` is written. The files come
+  back in the response, keyed by forward-slash paths relative to `base_dir`, with LF endings.
+- Exit codes: 0 ok, 2 bad request (JSON, schema, `contract_version`, argv), 3 unsupported,
+  6 I/O, 7 environment (a toolchain such as clang, Maven, npm or NuGet is missing), 70 internal.
+- The contract is natigen-cli's
+  [`docs/contract.md`](https://github.com/natigen/natigen-cli/blob/main/docs/contract.md); the
+  schemas are vendored byte for byte in [`contract/`](contract/) (hashes in `contract/SHA256SUMS`).
+  A test checks that the vendored request schema is exactly `schema/bindsmith.schema.json` plus
+  the two envelope fields.
+
+```bash
+echo '{"contract_version":1,"base_dir":"/path/to/project","name":"my_sdk","output":"lib/src/generated","platforms":{"linux":{"driver":"c","headers":["include/example.h"]}}}' \
+  | dart run packages/bindsmith/bin/natigen_dart.dart --worker
+```
+
+The `bindsmith` commands described below (`init`, `doctor`, `generate`, ...) are no longer an
+executable; the library API (`runBindsmith` and the exports of `package:bindsmith`) is unchanged
+and still used by the tests until it is removed in a follow-up.
+
 ## Getting started
 
 ```bash

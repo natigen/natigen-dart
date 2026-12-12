@@ -16,7 +16,7 @@ environment:
   sdk: ^3.13.0
 
 executables:
-  bindsmith: bindsmith
+  natigen-dart: natigen_dart
 
 dependencies:
   analyzer: ^14.3.0

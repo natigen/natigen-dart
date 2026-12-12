@@ -38,7 +38,7 @@ jobs:
           sdk: 3.14.0
       - run: dart pub get
       - name: Compile
-        run: dart compile exe packages/bindsmith/bin/bindsmith.dart -o ${{ matrix.asset }}
+        run: dart compile exe packages/bindsmith/bin/natigen_dart.dart -o ${{ matrix.asset }}
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
