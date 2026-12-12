@@ -297,7 +297,10 @@ String? _libclang(Probe probe, Platform os) {
     Platform.macos => (
       'libclang.dylib',
       const [
-        '/Library/Developer/CommandLineTools/usr/lib/',
+        // Not `usr/lib/`: ffigen 22 looks for `usr/libclang.dylib`, which the
+        // Command Line Tools never have, so with Homebrew LLVM installed it is
+        // Homebrew's libclang that ffigen loads, not the CLT's.
+        '/Library/Developer/CommandLineTools/usr/',
         '/usr/local/opt/llvm/lib/',
         '/opt/homebrew/opt/llvm/lib/',
         '/Applications/Xcode.app/Contents/Developer/Toolchains/'
@@ -317,9 +320,23 @@ String? _libclang(Probe probe, Platform os) {
       ],
     ),
   };
-  for (final directory in locations) {
+  // ffigen asks a conda environment before any fixed location.
+  final conda = io.Platform.environment['CONDA_PREFIX'] ?? '';
+  for (final directory in [
+    if (conda.isNotEmpty) ...[
+      p.join(conda, 'lib'),
+      p.join(p.dirname(p.dirname(conda)), 'lib'),
+    ],
+    ...locations,
+  ]) {
     final path = p.join(directory, name);
     if (io.File(path).existsSync()) return path;
+  }
+  if (os == Platform.macos) {
+    final found = _firstLine(
+      probe('xcodebuild', ['-find-library', 'libclang.dylib']),
+    );
+    if (found != null && io.File(found).existsSync()) return found;
   }
   // The last resort ffigen also takes: clang knows where its own library is.
   final printed = _firstLine(probe('clang', ['-print-file-name=$name']));
