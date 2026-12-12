@@ -50,7 +50,7 @@ platforms:
 ''';
 
 /// A throwaway project directory: a pubspec, a header, and whatever
-/// [Natigen Dart] was passed as `natigen_dart.yaml`.
+/// [natigenDart] was passed as `natigen_dart.yaml`.
 String _project({String? natigenDart, String pubspec = 'name: demo\n'}) {
   final dir = io.Directory.systemTemp.createTempSync('natigen_dart_cli_');
   addTearDown(() => dir.deleteSync(recursive: true));
