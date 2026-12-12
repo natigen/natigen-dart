@@ -2,16 +2,16 @@ name: release
 
 # A native `dart build cli` bundle per OS. Cross-compile only targets Linux, so each
 # runner builds its own host. Does not `dart pub publish` — that stays a
-# creator step. Never tags and never starts itself: bump.yml (the only tagger)
-# creates the tag and a draft release on the commit that landed on main, then
-# dispatches this with `--ref <tag> -f tag=<tag>`; this uploads the binaries
-# and publishes the draft.
+# creator step. Never tags and never starts itself: the creator tags the
+# version commit on main, creates a draft release for the tag and dispatches
+# this with `--ref <tag> -f tag=<tag>` (docs/upgrading.md, "Releases"); this
+# uploads the bundles and publishes the draft.
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag bump.yml created (vX.Y.Z); run with --ref <tag>
+        description: Release tag (vX.Y.Z) with a draft release; run with --ref <tag>
         required: true
         type: string
 
@@ -76,7 +76,7 @@ jobs:
           mkdir -p assets
           find dist -type f -exec mv {} assets/ \;
           ls -l assets
-      - name: Upload to bump's release and publish it
+      - name: Upload to the draft release and publish it
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
@@ -89,6 +89,6 @@ jobs:
             exit 1
           fi
           gh release view "$TAG" --json tagName >/dev/null \
-            || { echo "no release $TAG: start releases with bump.yml" >&2; exit 1; }
+            || { echo "no release $TAG: create the draft first (gh release create $TAG --draft --verify-tag)" >&2; exit 1; }
           gh release upload "$TAG" assets/* --clobber
           gh release edit "$TAG" --draft=false

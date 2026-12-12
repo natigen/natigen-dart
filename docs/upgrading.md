@@ -123,6 +123,21 @@ GitHub Releases attach a `dart build cli` bundle per OS: `bin/natigen-dart`
 and the native libraries its build hooks produced under `lib/`, because
 `dart compile exe` refuses a package with build hooks. Homebrew installs the
 macOS bundle through the formula `scripts/formula.sh` writes.
+
+A release is cut by the creator, by hand, in this order (there is no bump
+workflow; the shared one it called was removed):
+
+```bash
+scripts/release.sh minor --dry-run   # the version that would be released
+scripts/release.sh minor --local     # one chore(release) commit, both pubspecs
+# land that commit on main through a pull request with green checks, then:
+git tag vX.Y.Z <commit on main> && git push origin vX.Y.Z
+gh release create vX.Y.Z --draft --verify-tag
+gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
+```
+
+`release.yml` refuses to run on anything but the tag it is given and to
+upload anywhere but an existing draft, so a mistyped tag stops it.
 `dart pub publish` is a separate creator step, not part of the tag workflow.
 Both packages are already clean under `dart pub publish --dry-run`: the JVM
 and facade goldens that import `jni`, `objective_c`, or `natigen_dart_runtime`
