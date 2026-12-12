@@ -25,7 +25,7 @@ From this directory (`site/`):
 
 ```bash
 # one-time: activate CLI (ensure ~/.pub-cache/bin is on PATH)
-dart pub global activate jaspr_cli
+dart pub global activate jaspr_cli 0.24.0-beta.3
 
 dart pub get
 jaspr serve    # local preview
