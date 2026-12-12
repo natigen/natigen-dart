@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Smoke test for P8-4: a natively built CLI must finish `generate`.
+"""Exercise C generation through the native natigen-dart worker (P8-4).
 
-ffigen looks for a `dart` executable next to the running binary to format its
-output and, in a `dart build cli` binary, used to search the filesystem root
-forever. This builds the CLI natively, runs `generate` on the C fixture in a
-scratch project and fails if it does not finish within the timeout.
+ffigen used to search for a dart executable forever when running from a native
+binary. Compile the worker, remove Dart from PATH, send a JSON request, and
+require it to return generated bindings before the timeout.
 
-Needs a Dart SDK on PATH, libclang (Xcode or libclang-dev) and a C compiler.
+Needs a Dart SDK, libclang (Xcode or libclang-dev), and a C compiler.
 Usage: python3 scripts/native_generate_smoke.py [--timeout SECONDS]
 """
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -18,14 +18,6 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = """name: smoke_bind
-output: lib/src/generated
-facade: {{library: lib/smoke_bind.dart}}
-platforms:
-  {platform}:
-    driver: c
-    headers: [c/geometry.h]
-"""
 
 
 def host_platform() -> str:
@@ -54,32 +46,65 @@ def main() -> int:
         (project / "pubspec.yaml").write_text(
             "name: smoke_bind\nenvironment: {sdk: ^3.13.0}\n"
         )
-        (project / "natigen_dart.yaml").write_text(
-            CONFIG.format(platform=host_platform())
-        )
-        # A clean PATH with no `dart`: the native binary must not need one.
-        env = dict(os.environ, PATH=os.pathsep.join(["/usr/bin", "/bin"]))
+        request = {
+            "contract_version": 1,
+            "base_dir": project.resolve().as_posix(),
+            "name": "smoke_bind",
+            "output": "lib/src/generated",
+            "facade": {"library": "lib/smoke_bind.dart"},
+            "platforms": {
+                host_platform(): {"driver": "c", "headers": ["c/geometry.h"]},
+            },
+        }
+        # The native binary must run without a Dart SDK on PATH.
+        if sys.platform == "win32":
+            executable = "natigen_dart.exe"
+            system_path = str(Path(os.environ["SystemRoot"]) / "System32")
+        else:
+            executable = "natigen_dart"
+            system_path = os.pathsep.join(["/usr/bin", "/bin"])
+        env = dict(os.environ, PATH=system_path)
         try:
             result = subprocess.run(
-                [str(bundle / "bundle" / "bin" / "natigen_dart"), "generate"],
+                [str(bundle / "bundle" / "bin" / executable), "--worker"],
+                input=json.dumps(request) + "\n",
                 cwd=project,
                 env=env,
                 timeout=timeout,
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
             )
         except subprocess.TimeoutExpired:
-            print(f"FAIL: native generate did not finish in {timeout}s (P8-4)")
+            print(f"FAIL: native worker did not finish in {timeout}s (P8-4)")
             return 1
         if result.returncode != 0:
             print(result.stdout + result.stderr)
-            print(f"FAIL: native generate exited {result.returncode}")
+            print(f"FAIL: native worker exited {result.returncode}")
             return 1
-        out = project / "lib/src/generated"
-        if not any(out.rglob("*.g.dart")):
-            print("FAIL: no binding was written")
+        try:
+            response = json.loads(result.stdout)
+        except json.JSONDecodeError as error:
+            print(f"FAIL: native worker returned invalid JSON: {error}")
             return 1
-        print("OK: native generate finished and wrote a binding")
+        if not isinstance(response, dict) or response.get("contract_version") != 1:
+            print("FAIL: native worker returned an invalid contract version")
+            return 1
+        files = response.get("files")
+        if not isinstance(files, list) or not any(
+            isinstance(item, dict)
+            and isinstance(item.get("path"), str)
+            and item["path"].startswith("lib/src/generated/")
+            and item["path"].endswith(".g.dart")
+            and isinstance(item.get("content"), str)
+            and item["content"].strip()
+            for item in files
+        ):
+            print("FAIL: native worker did not return a generated binding")
+            return 1
+        if (project / "lib").exists():
+            print("FAIL: native worker wrote into the project instead of returning files")
+            return 1
+        print("OK: native worker returned a binding without modifying the project")
         return 0
 
 

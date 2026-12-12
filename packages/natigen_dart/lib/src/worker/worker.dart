@@ -51,6 +51,16 @@ Future<WorkerResult> runWorkerBytes(
   List<int> input, {
   Generate generate = generateForWorker,
 }) async {
+  // utf8.decode strips a leading BOM, so validate it on the wire first.
+  if (input.length >= 3 &&
+      input[0] == 0xef &&
+      input[1] == 0xbb &&
+      input[2] == 0xbf) {
+    return _fail(
+      WorkerExit.badRequest,
+      'the request starts with a byte order mark',
+    );
+  }
   final String text;
   try {
     text = utf8.decode(input);

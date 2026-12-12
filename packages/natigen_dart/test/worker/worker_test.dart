@@ -99,6 +99,16 @@ void main() {
     }
   });
 
+  test('a raw UTF-8 BOM is rejected before generation', () async {
+    final result = await runWorkerBytes(
+      ['--worker'],
+      [0xef, 0xbb, 0xbf, ...utf8.encode(request(linuxC))],
+      generate: (_, _) async => {'binding.g.dart': 'an example'},
+    );
+    expect(result.exitCode, WorkerExit.badRequest);
+    expect(result.response, contains('byte order mark'));
+  });
+
   test('invalid UTF-8 exits 2', () async {
     final result = await runWorkerBytes(['--worker'], [0x7b, 0xff, 0x7d]);
     expect(result.exitCode, 2);
