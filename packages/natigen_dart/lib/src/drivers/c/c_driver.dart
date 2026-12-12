@@ -87,6 +87,7 @@ final class CDriver {
     final out = File(p.join(workingDirectory, output));
     out.parent.createSync(recursive: true);
     final symbols = <String, CSymbol>{};
+    final FfigenSkips skips = (functions: {}, fields: {});
     await ffigen.FfiGenerator(
       input: ffigen.Input(
         entryPoints: [for (final e in entries) Uri.file(e)],
@@ -103,15 +104,24 @@ final class CDriver {
       ),
       visitors: [cRecorder(include ?? (_) => true, symbols)],
     ).generate(
-      logger: logger ?? stderrFfigenLogger(),
+      logger: recordingFfigenLogger(logger ?? stderrFfigenLogger(), skips),
       libclangDylib: libclangDylib,
     );
     formatDartFile(out);
+    final pull = include ?? (_) => true;
     final decls = cToIr(
       out.readAsStringSync(),
       platform: platform,
       symbols: symbols,
       loc: headers.length == 1 ? SourceLoc(headers.single) : null,
+      skips: (
+        functions: {
+          for (final MapEntry(key: name, value: reason)
+              in skips.functions.entries)
+            if (pull(name)) name: reason,
+        },
+        fields: skips.fields,
+      ),
     );
     return glibMacroPass()(
       mergeHeaderDocs(
@@ -131,12 +141,47 @@ List<Decl> cToIr(
   required Platform platform,
   Map<String, CSymbol> symbols = const {},
   SourceLoc? loc,
-}) => _Reader(
-  parseString(content: binding, path: 'binding.g.dart').unit,
-  platform,
-  symbols,
-  loc,
-).read();
+  FfigenSkips skips = (functions: const {}, fields: const {}),
+}) {
+  final decls = _Reader(
+    parseString(content: binding, path: 'binding.g.dart').unit,
+    platform,
+    symbols,
+    loc,
+  ).read();
+  final bound = {for (final d in decls.whereType<FunctionDecl>()) d.id};
+  return [
+    for (final d in decls)
+      if (d is TypeDecl && skips.fields.contains(d.id))
+        d.copyWith(
+          markers: [
+            ...d.markers,
+            const Marker.verify(
+              'ffigen removed every field of this struct because one of them '
+              '(a bit-field, for example) has no dart:ffi layout, so it is '
+              'opaque here: none of its fields can be read from Dart',
+            ),
+          ],
+        )
+      else
+        d,
+    // Sorted, so the IR does not depend on the order ffigen logged in.
+    for (final name in skips.functions.keys.toList()..sort())
+      if (!bound.contains(name))
+        FunctionDecl(
+          id: name,
+          name: name,
+          platform: platform,
+          loc: loc,
+          markers: [
+            Marker.dropped(
+              'ffigen could not bind this function (${skips.functions[name]}); '
+              'wrap it in C behind a signature dart:ffi can express',
+            ),
+          ],
+        ),
+  ];
+}
 
 final class _Reader extends FfigenReader {
   _Reader(super.unit, super.platform, this.symbols, super.loc) {

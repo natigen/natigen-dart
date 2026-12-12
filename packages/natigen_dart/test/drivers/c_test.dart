@@ -238,4 +238,39 @@ class NotABinding {}
     expect(pair.members.last.native, 'float_value');
     expect(pair.members.first.native, isNull);
   });
+
+  test('what ffigen skipped becomes a marker instead of a gap (rule 3)', () {
+    final decls = cToIr(
+      '''
+import 'dart:ffi' as ffi;
+
+final class bits extends ffi.Opaque {}
+
+@ffi.Native<ffi.Int Function()>()
+external int kept();
+''',
+      platform: Platform.linux,
+      skips: (
+        functions: {
+          'lost': 'function has unsupported return type or parameter type',
+          'kept': 'never reported for a function the binding has',
+        },
+        fields: {'bits'},
+      ),
+    );
+    expect(decls.map((d) => d.id), ['bits', 'kept', 'lost']);
+    final bits = decls.first as TypeDecl;
+    expect(bits.markers.single.kind, MarkerKind.verify);
+    expect(
+      bits.markers.single.reason,
+      startsWith('ffigen removed every field'),
+    );
+    final lost = decls.last as FunctionDecl;
+    expect(lost.isDropped, isTrue);
+    expect(
+      lost.markers.single.reason,
+      contains('(function has unsupported return type or parameter type)'),
+    );
+    expect((decls[1] as FunctionDecl).markers, isEmpty);
+  });
 }

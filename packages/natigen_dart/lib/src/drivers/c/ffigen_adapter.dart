@@ -102,6 +102,35 @@ Logger stderrFfigenLogger() {
   return logger;
 }
 
+/// What ffigen left out of a binding, keyed by C name: functions with their
+/// reason, and structs whose fields it removed.
+typedef FfigenSkips = ({Map<String, String> functions, Set<String> fields});
+
+/// ffigen 22 drops a function it cannot express in dart:ffi (and empties a
+/// struct with a bit-field) while parsing, before any visitor sees it, and
+/// says so only through its `Logger` (`header_parser/sub_parsers/`
+/// `functiondecl_parser.dart`, `compounddecl_parser.dart`). Those records are
+/// the one place the fact exists, so this logger forwards every record to
+/// [downstream] and keeps the two kinds a driver must turn into markers
+/// (rule 3). The wording is pinned with ffigen's major; the end-to-end test
+/// in `test/e2e/cli_e2e_test.dart` fails if a new release rewords it.
+Logger recordingFfigenLogger(Logger downstream, FfigenSkips into) {
+  final logger = Logger.detached('natigen_dart.ffigen.skips')
+    ..level = Level.ALL;
+  logger.onRecord.listen((r) {
+    if (_skippedFunction.firstMatch(r.message) case final m?) {
+      into.functions[m[1]!] = m[2]!;
+    } else if (_removedFields.firstMatch(r.message) case final m?) {
+      into.fields.add(m[1]!);
+    }
+    downstream.log(r.level, r.message, r.error, r.stackTrace);
+  });
+  return logger;
+}
+
+final _skippedFunction = RegExp(r"^Skipped Function '(\w+)', (.+?)\.?$");
+final _removedFields = RegExp(r'^Removed All \w+ Members from (\w+)\(');
+
 /// Read-back of an ffigen-generated binding, shared by the C and Objective-C
 /// readers. Pure: it only walks a parsed [CompilationUnit].
 abstract base class FfigenReader {
