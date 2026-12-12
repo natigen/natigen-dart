@@ -138,9 +138,15 @@ void main() {
     // What release.yml does to the bundle before packing it.
     final exe = io.Platform.isWindows ? '.exe' : '';
     final bin = p.join(out.path, 'bundle', 'bin');
-    _cli = io.File(p.join(bin, 'natigen_dart$exe'))
-        .renameSync(p.join(bin, 'natigen-dart$exe'))
-        .path;
+    final target = p.join(bin, 'natigen-dart$exe');
+    if (io.Platform.isLinux) {
+      // The Linux launcher loads lib/libdartaot<its own name>.so, so a renamed
+      // copy cannot start; a symlink resolves to the real name.
+      io.Link(target).createSync('natigen_dart');
+    } else {
+      io.File(p.join(bin, 'natigen_dart$exe')).renameSync(target);
+    }
+    _cli = target;
   });
 
   group('init → generate → verify → analyze', () {

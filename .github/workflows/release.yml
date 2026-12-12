@@ -48,7 +48,14 @@ jobs:
           dart build cli --target bin/natigen_dart.dart --output "$RUNNER_TEMP/cli"
           exe=""
           if [ "$RUNNER_OS" = Windows ]; then exe=.exe; fi
-          mv "$RUNNER_TEMP/cli/bundle/bin/natigen_dart$exe" "$RUNNER_TEMP/cli/bundle/bin/natigen-dart$exe"
+          bin="$RUNNER_TEMP/cli/bundle/bin"
+          if [ "$RUNNER_OS" = Linux ]; then
+            # The Linux launcher loads lib/libdartaot<its own name>.so, so a
+            # renamed copy cannot start; a symlink resolves to the real name.
+            ln -s natigen_dart "$bin/natigen-dart"
+          else
+            mv "$bin/natigen_dart$exe" "$bin/natigen-dart$exe"
+          fi
           tar -czf "$GITHUB_WORKSPACE/${{ matrix.asset }}" -C "$RUNNER_TEMP/cli/bundle" .
       - uses: actions/upload-artifact@v7
         with:
