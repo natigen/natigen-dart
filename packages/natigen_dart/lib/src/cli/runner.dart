@@ -702,6 +702,7 @@ final class _Doctor extends Command<int> {
   @override
   int run() {
     final file = File(p.join(_directory, argResults!.option('config')!));
+    _refuseLegacyNames(file, _directory);
     final checks = doctor(
       config: file.existsSync()
           ? loadNatigenDartConfig(file.readAsStringSync(), sourceUrl: file.uri)
@@ -984,6 +985,32 @@ void _addProjectOptions(ArgParser parser) {
     );
 }
 
+/// Before the rename to Natigen Dart the configuration was `bindsmith.yaml`
+/// and the lock `bindsmith.lock`. Reading them under the old names would keep
+/// the old names alive and silently ignoring them would look like a project
+/// with no lock, so a project that still has one fails with the exact rename
+/// to run (docs/upgrading.md).
+void _refuseLegacyNames(File config, String directory) {
+  final root = config.parent.path;
+  final renames = [
+    for (final (legacy, current) in [
+      ('bindsmith.yaml', p.basename(config.path)),
+      ('bindsmith.lock', Lockfile.fileName),
+    ])
+      if (File(p.join(root, legacy)).existsSync() &&
+          !File(p.join(root, current)).existsSync())
+        'git mv ${p.relative(p.join(root, legacy), from: directory)} '
+            '${p.relative(p.join(root, current), from: directory)}',
+  ];
+  if (renames.isEmpty) return;
+  throw _Failure(
+    exitData,
+    'this project still uses the names from before the rename from bindsmith; '
+    'run ${renames.map((r) => '"$r"').join(' and ')}, then '
+    '"natigen-dart generate" (see docs/upgrading.md)',
+  );
+}
+
 /// A loaded `natigen_dart.yaml` and everything derived from it.
 final class _Project {
   _Project({
@@ -996,6 +1023,7 @@ final class _Project {
 
   factory _Project.open(String directory, ArgResults args) {
     final file = File(p.join(directory, args.option('config')!));
+    _refuseLegacyNames(file, directory);
     if (!file.existsSync()) {
       throw _Failure(
         exitNoInput,

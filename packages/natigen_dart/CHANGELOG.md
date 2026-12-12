@@ -13,7 +13,9 @@ for a given configuration.
   executable `natigen-dart`, the runtime `natigen_dart_runtime`, the files
   `natigen_dart.yaml`, `natigen_dart.lock` and `natigen_dart.schema.json`, and
   the generated annotations `NatigenDartVerify`, `NatigenDartUnsupported` and
-  `NatigenDartPlatform`.
+  `NatigenDartPlatform`. A project that still has `bindsmith.yaml` or
+  `bindsmith.lock` fails with the `git mv` to run; regenerate after renaming.
+  Steps: docs/upgrading.md, "Migrating from bindsmith".
 - C and Objective-C drivers: `sysroot`, `framework_paths` and
   `compiler_options` keys; on macOS the C driver uses `xcrun --show-sdk-path`
   so Apple SDK C headers parse.

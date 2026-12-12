@@ -77,6 +77,46 @@ against what came back, and anything missing is recorded with the reason.
 path — a generated Swift `@objc` bridge, a Kotlin bridge, or a C++ shim — is
 how you get it back.
 
+## Migrating from bindsmith
+
+Natigen Dart was called bindsmith. Nothing was published under the old name,
+so there is no compatibility layer: the old names are refused with the command
+that fixes them rather than read. In a package that used bindsmith:
+
+```bash
+git mv bindsmith.yaml natigen_dart.yaml
+git mv bindsmith.lock natigen_dart.lock            # only if you have one
+git mv bindsmith.schema.json natigen_dart.schema.json
+```
+
+1. In `natigen_dart.yaml`, point the editor comment at the new schema:
+   `# yaml-language-server: $schema=natigen_dart.schema.json`. The keys are
+   unchanged.
+2. In `pubspec.yaml`, replace `bindsmith_runtime` with `natigen_dart_runtime`
+   under `dependencies:` and `bindsmith` with `natigen_dart` under
+   `dev_dependencies:`, then run `dart pub get`.
+3. Run `dart run natigen_dart generate`. Every generated file is rewritten with
+   the new header, `package:natigen_dart_runtime` import and annotations
+   (`@NatigenDartVerify`, `@NatigenDartUnsupported`, `natigenDartPlatform`).
+   Hand-written lines outside the `// bindsmith:begin generated` …
+   `// bindsmith:end generated` markers of a Swift or Kotlin bridge are kept;
+   the markers are rewritten to `// natigen-dart:…`.
+4. On Android, generation now writes `android/natigen_dart.gradle` and
+   `android/natigen_dart-rules.pro`. Change `apply from: "bindsmith.gradle"` in
+   `android/build.gradle` to `natigen_dart.gradle`, then delete the two old
+   files. On iOS and macOS do the same for the `natigen_dart.podspec.snippet`
+   and `natigen_dart.Package.swift.snippet` you copied from.
+5. Delete `.dart_tool/bindsmith/`; the download cache is now
+   `.dart_tool/natigen_dart/` and is refilled by `natigen-dart resolve`.
+6. Replace `bindsmith` with `natigen-dart` in scripts and CI
+   (`natigen-dart generate --check`, `natigen-dart verify`), and code that
+   imported `package:bindsmith/bindsmith.dart` with
+   `package:natigen_dart/natigen_dart.dart` (`runBindsmith` is
+   `runNatigenDart`, `loadBindsmithConfig` is `loadNatigenDartConfig`).
+
+`natigen-dart generate --check` passing afterwards is the proof that nothing
+still depends on the old names.
+
 ## Releases
 
 GitHub Releases attach a native `dart compile exe` binary per OS. Homebrew
