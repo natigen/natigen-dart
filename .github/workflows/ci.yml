@@ -97,6 +97,12 @@ jobs:
         working-directory: examples/${{ matrix.example }}/example
     steps:
       - uses: actions/checkout@v7
+      # On a cache miss subosito/flutter-action unpacks the Flutter archive
+      # with unzip, which the Windows runner image does not have.
+      - name: unzip for flutter-action
+        if: runner.os == 'Windows'
+        run: choco install unzip --no-progress -y
+        working-directory: .
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
