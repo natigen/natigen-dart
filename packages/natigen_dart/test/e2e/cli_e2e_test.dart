@@ -99,13 +99,17 @@ void _write(String dir, String path, String content) =>
       ..parent.createSync(recursive: true)
       ..writeAsStringSync(content);
 
+/// [path] with `/` separators on every host, so expectations written with
+/// forward slashes hold on Windows too.
+String _posix(String path) => p.posix.joinAll(p.split(path));
+
 /// Every file under `lib/`, so two runs can be compared byte for byte.
 Map<String, List<int>> _generated(String dir) => {
   for (final file
       in io.Directory(p.join(dir, 'lib')).listSync(recursive: true).toList()
         ..sort((a, b) => a.path.compareTo(b.path)))
     if (file is io.File)
-      p.relative(file.path, from: dir): file.readAsBytesSync(),
+      _posix(p.relative(file.path, from: dir)): file.readAsBytesSync(),
 };
 
 Future<String?> _compiler() async {
@@ -462,7 +466,7 @@ platforms:
           .renameSync(p.join(dir, 'natigen_dart.yaml'));
       final run = await _run(dir, ['generate']);
       expect(run.code, 0, reason: run.err);
-      expect(run.out, contains('lib/src/generated/linux/c.g.dart'));
+      expect(_posix(run.out), contains('lib/src/generated/linux/c.g.dart'));
     });
   });
 }
