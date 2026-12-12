@@ -10,14 +10,14 @@
 /// `fixtures/objc/counter/counter.m` together with the generated `objc.g.m`.
 ///
 /// Usage: `dart run fixtures/bin/counter_objc.dart <path to libcounter>`.
-/// Run by `packages/bindsmith/test/drivers/objc_test.dart`, which builds the
+/// Run by `packages/natigen_dart/test/drivers/objc_test.dart`, which builds the
 /// library first and skips off macOS.
 library;
 
 import 'dart:ffi';
 import 'dart:io';
 
-import 'package:bindsmith_fixtures/generated/counter/objc.g.dart';
+import 'package:natigen_dart_fixtures/generated/counter/objc.g.dart';
 import 'package:objective_c/objective_c.dart' as objc;
 
 void main(List<String> args) {

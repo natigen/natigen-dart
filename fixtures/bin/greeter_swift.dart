@@ -10,7 +10,7 @@
 /// own executor thread, so it needs a listener block or it deadlocks.
 ///
 /// Usage: `dart run fixtures/bin/greeter_swift.dart <path to libgreeter_swift>`.
-/// Run by `packages/bindsmith/test/drivers/swift_test.dart`, which builds the
+/// Run by `packages/natigen_dart/test/drivers/swift_test.dart`, which builds the
 /// library first and skips off macOS.
 library;
 
@@ -18,7 +18,7 @@ import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
 
-import 'package:bindsmith_fixtures/generated/greeter_swift/swift.g.dart';
+import 'package:natigen_dart_fixtures/generated/greeter_swift/swift.g.dart';
 import 'package:objective_c/objective_c.dart' as objc;
 
 Future<void> main(List<String> args) async {

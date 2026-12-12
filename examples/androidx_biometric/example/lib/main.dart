@@ -13,7 +13,7 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('androidx_biometric')),
-      body: Center(child: Text('AndroidX Biometric via bindsmith')),
+      body: Center(child: Text('AndroidX Biometric via Natigen Dart')),
     );
   }
 }

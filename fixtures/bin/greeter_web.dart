@@ -10,10 +10,10 @@ library;
 
 import 'dart:js_interop';
 
-import 'package:bindsmith_fixtures/generated/greeter/greeter.g.dart';
+import 'package:natigen_dart_fixtures/generated/greeter/greeter.g.dart';
 // `Box` is declared without a constructor, so the facade offers none and the
 // only way to reach its members from Dart is the binding's extension type.
-import 'package:bindsmith_fixtures/generated/greeter/web.g.dart' as web;
+import 'package:natigen_dart_fixtures/generated/greeter/web.g.dart' as web;
 
 void main() {
   final options = GreeterOptions(

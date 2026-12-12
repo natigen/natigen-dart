@@ -6,14 +6,14 @@
 /// function, which is a memory-corruption bug rather than a compile error — so
 /// the generated struct is filled with known addresses here and read back.
 ///
-/// Run by `packages/bindsmith/test/drivers/winmd_test.dart`; it exits non-zero
+/// Run by `packages/natigen_dart/test/drivers/winmd_test.dart`; it exits non-zero
 /// with a message when a slot moves. Nothing here is Windows-specific: the
 /// layout is dart:ffi struct arithmetic, so it runs on any host.
 library;
 
 import 'dart:ffi';
 
-import 'package:bindsmith_fixtures/generated/win32/sample.g.dart';
+import 'package:natigen_dart_fixtures/generated/win32/sample.g.dart';
 import 'package:ffi/ffi.dart';
 
 void main() {

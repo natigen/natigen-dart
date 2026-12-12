@@ -89,10 +89,10 @@ refuses to bind.
 
 `include:` is a pull list. A signature can still mention a type you did not
 pull: an enum is bound with it, a class is wrapped as an opaque handle without
-members (marked `@BindsmithVerify`), a typedef is replaced by its target, and a
+members (marked `@NatigenDartVerify`), a typedef is replaced by its target, and a
 member the facade cannot spell (a type private to the binding library, or a
 block whose function type names a wrapped class) is dropped with a reason that
-`bindsmith verify` lists. When the Objective-C glue is built through
+`natigen-dart verify` lists. When the Objective-C glue is built through
 `build:`, the generated hook compiles it with `-fobjc-arc` and links every
 framework its headers come from. Umbrella headers such as `Foundation.h` are
 not supported yet.
@@ -136,7 +136,7 @@ android:
     flow: stream
 ```
 
-Maven resolution is bindsmith's own rather than jnigen's, because jnigen
+Maven resolution is Natigen Dart's own rather than jnigen's, because jnigen
 resolves by writing a stub Gradle project and running `gradlew` — a tool driven
 through its console output, pinning nothing. One repository is not enough in
 practice: an AndroidX artifact usually comes from Google's Maven while the
@@ -144,7 +144,7 @@ Kotlin standard library it needs comes only from Central, so `repositories:` is
 a list searched in order. Version ranges, `LATEST`, `RELEASE` and `-SNAPSHOT`
 are refused by name: each makes one coordinate mean different bytes on a
 different day, and there is nothing honest to write in a lockfile.
-`bindsmith resolve` writes that lockfile; see
+`natigen-dart resolve` writes that lockfile; see
 [pinning what you depend on](getting-started.md#pin-what-you-depend-on).
 A repository is `https://` or a `file://` directory — the same two Gradle takes
 — so a vendored or mirrored repository on disk works without a network at all.
@@ -153,22 +153,22 @@ From Kotlin, a `suspend fun` binds as a Dart `Future`. A function returning
 `Flow` binds too, but carries a marker, because Dart gets the raw `Flow`
 object and nothing that collects it. A default argument is invisible to Dart:
 the binding takes every parameter, and the `f$default` method Kotlin compiles
-for the shorter calls is listed as dropped in `bindsmith dump`. Annotate the
+for the shorter calls is listed as dropped in `natigen-dart dump`. Annotate the
 function or constructor with `@JvmOverloads` to bind each arity. jnigen needs
 `package:jni` to resolve from the project — a Flutter plugin gets it from
-`flutter pub get` — and bindsmith checks that before running it, since jnigen
+`flutter pub get` — and Natigen Dart checks that before running it, since jnigen
 would otherwise end the process.
 
 A release build also has to be told to keep the classes the binding uses:
 jnigen finds each one by name at run time, which R8 cannot see, so without
-rules the app fails with `ClassNotFoundException` — in release only. bindsmith
+rules the app fails with `ClassNotFoundException` — in release only. Natigen Dart
 writes two files for that beside your package's `android/build.gradle`, never
-into it: `android/bindsmith-rules.pro`, one `-keep` rule per bound class, and
-`android/bindsmith.gradle`, which hands those rules to every app using the
+into it: `android/natigen_dart-rules.pro`, one `-keep` rule per bound class, and
+`android/natigen_dart.gradle`, which hands those rules to every app using the
 package (`consumerProguardFiles`) and declares the Maven dependencies. Apply
-the script once with `apply from: 'bindsmith.gradle'`, and set `ffiPlugin: true`
+the script once with `apply from: 'natigen_dart.gradle'`, and set `ffiPlugin: true`
 under `flutter.plugin.platforms.android` in the pubspec so that Flutter builds
-the library at all. `bindsmith generate` writes the binding, the facade, and
+the library at all. `natigen-dart generate` writes the binding, the facade, and
 both Android glue files from the lock and the configured `compile_sdk`.
 
 Kotlin constructs that have no Java shape — `suspend`, `Flow`, default
@@ -178,7 +178,7 @@ same way the Swift wrapper works.
 ## Windows — the `winmd` driver
 
 There is no upstream generator for Windows. `package:winmd` *reads* Windows
-metadata and does not emit anything, so bindsmith writes the `dart:ffi` binding
+metadata and does not emit anything, so Natigen Dart writes the `dart:ffi` binding
 itself, and the work splits into a driver that turns metadata into the model
 and an emitter that turns the model into Dart. Both run on any host.
 
@@ -242,7 +242,7 @@ split the same way. A Swift class
 reaches Dart through a wrapper swift2objc writes without comments, so its
 documentation is taken from the Swift symbol graph instead, with
 `- Parameter …` on `Param.docs` and `- Returns:` / `- Throws:` in member
-prose: the facade and `bindsmith dump` carry it, while the Objective-C
+prose: the facade and `natigen-dart dump` carry it, while the Objective-C
 binding underneath has only what ffigen found. A `///` comment that does
 reach that header — the generated bridge is already `@objc`, so it skips
 swift2objc — is rendered by `swiftc -emit-objc-header` as Doxygen, and

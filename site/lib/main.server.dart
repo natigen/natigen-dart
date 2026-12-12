@@ -11,7 +11,7 @@ import 'main.server.options.dart';
 const _themeBoot = r'''
 (function () {
   try {
-    var KEY = 'bindsmith-theme';
+    var KEY = 'natigen-dart-theme';
     var pref = localStorage.getItem(KEY) || 'system';
     if (pref !== 'light' && pref !== 'dark' && pref !== 'system') pref = 'system';
     var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -30,12 +30,12 @@ void main() {
 
   // base: the site is served under the /bindsmith/ subpath (https://pyrlyn.dev/bindsmith/)
   runApp(Document(
-    title: 'bindsmith — One YAML. Six platforms.',
+    title: 'Natigen Dart — One YAML. Six platforms.',
     lang: 'en',
     base: 'bindsmith',
     meta: {
       'description':
-          'bindsmith generates Flutter bindings from one YAML to six platforms.',
+          'natigen-dart generates Flutter bindings from one YAML to six platforms.',
       'theme-color': '#C87941',
       'color-scheme': 'light dark',
     },

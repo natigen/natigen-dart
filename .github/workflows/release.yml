@@ -1,17 +1,17 @@
 name: release
 
-# Native `dart compile exe` per OS. Cross-compile only targets Linux, so each
+# A native `dart build cli` bundle per OS. Cross-compile only targets Linux, so each
 # runner builds its own host. Does not `dart pub publish` — that stays a
-# creator step. Never tags and never starts itself: bump.yml (the only tagger)
-# creates the tag and a draft release on the commit that landed on main, then
-# dispatches this with `--ref <tag> -f tag=<tag>`; this uploads the binaries
-# and publishes the draft.
+# creator step. Never tags and never starts itself: the creator tags the
+# version commit on main, creates a draft release for the tag and dispatches
+# this with `--ref <tag> -f tag=<tag>` (docs/upgrading.md, "Releases"); this
+# uploads the bundles and publishes the draft.
 
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag bump.yml created (vX.Y.Z); run with --ref <tag>
+        description: Release tag (vX.Y.Z) with a draft release; run with --ref <tag>
         required: true
         type: string
 
@@ -25,20 +25,38 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            asset: bindsmith-macos-arm64
+            asset: natigen-dart-macos-arm64.tar.gz
           - os: ubuntu-latest
-            asset: bindsmith-linux-x64
+            asset: natigen-dart-linux-x64.tar.gz
           - os: windows-latest
-            asset: bindsmith-windows-x64.exe
+            asset: natigen-dart-windows-x64.tar.gz
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: 3.14.0
+          sdk: 3.14.3
       - run: dart pub get
-      - name: Compile
-        run: dart compile exe packages/bindsmith/bin/natigen_dart.dart -o ${{ matrix.asset }}
+      # `dart compile exe` refuses packages with build hooks (ffigen and
+      # objective_c have them), so the executable is a `dart build cli` bundle:
+      # bin/ plus the lib/ its hooks produced, shipped together.
+      - name: Build
+        shell: bash
+        working-directory: packages/natigen_dart
+        run: |
+          set -euo pipefail
+          dart build cli --target bin/natigen_dart.dart --output "$RUNNER_TEMP/cli"
+          exe=""
+          if [ "$RUNNER_OS" = Windows ]; then exe=.exe; fi
+          bin="$RUNNER_TEMP/cli/bundle/bin"
+          if [ "$RUNNER_OS" = Linux ]; then
+            # The Linux launcher loads lib/libdartaot<its own name>.so, so a
+            # renamed copy cannot start; a symlink resolves to the real name.
+            ln -s natigen_dart "$bin/natigen-dart"
+          else
+            mv "$bin/natigen_dart$exe" "$bin/natigen-dart$exe"
+          fi
+          tar -czf "$GITHUB_WORKSPACE/${{ matrix.asset }}" -C "$RUNNER_TEMP/cli/bundle" .
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
@@ -58,7 +76,7 @@ jobs:
           mkdir -p assets
           find dist -type f -exec mv {} assets/ \;
           ls -l assets
-      - name: Upload to bump's release and publish it
+      - name: Upload to the draft release and publish it
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
@@ -71,6 +89,6 @@ jobs:
             exit 1
           fi
           gh release view "$TAG" --json tagName >/dev/null \
-            || { echo "no release $TAG: start releases with bump.yml" >&2; exit 1; }
+            || { echo "no release $TAG: create the draft first (gh release create $TAG --draft --verify-tag)" >&2; exit 1; }
           gh release upload "$TAG" assets/* --clobber
           gh release edit "$TAG" --draft=false

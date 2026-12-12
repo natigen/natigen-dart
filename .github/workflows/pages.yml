@@ -33,7 +33,7 @@ jobs:
           sdk: stable
 
       - name: Activate jaspr_cli
-        run: dart pub global activate jaspr_cli
+        run: dart pub global activate jaspr_cli 0.24.0-beta.3
 
       - name: Resolve site dependencies
         working-directory: site
@@ -48,7 +48,7 @@ jobs:
           cd site/build/jaspr
           test -s index.html || { echo "missing index.html" >&2; exit 1; }
           grep -q 'One YAML' index.html
-          grep -q 'bindsmith' index.html
+          grep -q 'Natigen Dart' index.html
           test -f styles/tokens.css
           test -f styles/landing.css
           test -f images/logo.svg

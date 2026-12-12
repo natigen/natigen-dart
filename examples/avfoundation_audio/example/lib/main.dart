@@ -13,7 +13,7 @@ class _Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('avfoundation_audio')),
-      body: Center(child: Text('AVFoundation via bindsmith')),
+      body: Center(child: Text('AVFoundation via Natigen Dart')),
     );
   }
 }

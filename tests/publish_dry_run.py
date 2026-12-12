@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fail unless both packages pass `dart pub publish --dry-run` with no warnings.
 
-P8-3. This does not publish, tag, or upload a release. The bindsmith
+P8-3. This does not publish, tag, or upload a release. The Natigen Dart
 archive must omit the test goldens that import jni, objective_c, and
-bindsmith_runtime; those cannot be declared dependencies of this package.
+natigen_dart_runtime; those cannot be declared dependencies of this package.
 """
 
 import subprocess
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = ("packages/bindsmith", "packages/bindsmith_runtime")
+PACKAGES = ("packages/natigen_dart", "packages/natigen_dart_runtime")
 
 # Tracked Dart files whose imports the publisher rejects.
 OMITTED = (
@@ -45,7 +45,7 @@ def main() -> int:
             print(out, file=sys.stderr)
             failed = True
             continue
-        if package == "packages/bindsmith":
+        if package == "packages/natigen_dart":
             leaked = [path for path in OMITTED if Path(path).name in out]
             if leaked:
                 print(f"{name}: archive still lists {leaked}", file=sys.stderr)

@@ -1,11 +1,11 @@
-name: bindsmith_workspace
-description: Pub workspace root for bindsmith. Not published.
+name: natigen_dart_workspace
+description: Pub workspace root for Natigen Dart. Not published.
 publish_to: none
 
 environment:
   sdk: ^3.13.0
 
 workspace:
-  - packages/bindsmith
-  - packages/bindsmith_runtime
+  - packages/natigen_dart
+  - packages/natigen_dart_runtime
   - fixtures
