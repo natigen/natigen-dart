@@ -1,6 +1,8 @@
-/// The command line as a user runs it: the executable `release.yml` ships
-/// (`dart build cli`, renamed to `natigen-dart`), spawned in a throwaway
-/// package, with nothing injected.
+/// The natigen-dart command layer, as a user ran it before natigen-dart became a worker:
+/// the test-only entry `test/support/natigen_dart_process.dart`, built like the release
+/// bundle (`dart build cli`), spawned in a throwaway package, with nothing injected.
+/// The shipped executable is the worker (`bin/natigen_dart.dart`), covered by
+/// `test/worker/worker_test.dart`.
 ///
 /// `test/cli/cli_test.dart` drives `runNatigenDart` in-process and checks each
 /// command on its own. This suite is the other half: one project taken from
@@ -130,22 +132,18 @@ void main() {
       'build',
       'cli',
       '--target',
-      p.join('bin', 'natigen_dart.dart'),
+      p.join('test', 'support', 'natigen_dart_process.dart'),
       '--output',
       out.path,
     ], workingDirectory: p.join(_root, 'packages', 'natigen_dart'));
     expect(built.exitCode, 0, reason: '${built.stdout}\n${built.stderr}');
-    // What release.yml does to the bundle before packing it.
     final exe = io.Platform.isWindows ? '.exe' : '';
-    final bin = p.join(out.path, 'bundle', 'bin');
-    final target = p.join(bin, 'natigen-dart$exe');
-    if (io.Platform.isLinux) {
-      // The Linux launcher loads lib/libdartaot<its own name>.so, so a renamed
-      // copy cannot start; a symlink resolves to the real name.
-      io.Link(target).createSync('natigen_dart');
-    } else {
-      io.File(p.join(bin, 'natigen_dart$exe')).renameSync(target);
-    }
+    final target = p.join(
+      out.path,
+      'bundle',
+      'bin',
+      'natigen_dart_process$exe',
+    );
     _cli = target;
   });
 
