@@ -170,7 +170,7 @@ void main() {
       final first = await _run(dir, ['generate']);
       expect(first.code, 0, reason: first.err);
       expect(
-        first.out.split('\n').where((l) => l.isNotEmpty).map(p.posix.normalize),
+        first.out.split('\n').where((l) => l.isNotEmpty).map(_posix),
         unorderedEquals([
           'lib/src/generated/linux/c.g.dart',
           'lib/demo.dart',
