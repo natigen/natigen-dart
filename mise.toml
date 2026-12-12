@@ -12,11 +12,11 @@
 min_version = "2026.11.14"
 
 [tools]
-dart = "3.14.0"        # matches the SDK bundled with Flutter 3.50
+dart = "3.14.3"        # matches the SDK bundled with Flutter 3.50.3
 node = "26"            # TypeScript sidecar (.d.ts driver)
 java = "temurin-21"    # jnigen needs JDK 17–21
-kotlin = "2.4.21"      # compiles the Kotlin fixture and the generated bridge (P7-2)
-flutter = "3.50.1"     # package:jni declares a Flutter SDK constraint (P3-5)
+kotlin = "2.5.0"       # compiles the Kotlin fixture and the generated bridge (P7-2)
+flutter = "3.50.3"     # package:jni declares a Flutter SDK constraint (P3-5)
 cmake = "4.5.1"        # builds libdartjni for the desktop JVM runtime test (P3-5)
 
 [tasks.setup]
