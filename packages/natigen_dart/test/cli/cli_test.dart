@@ -211,8 +211,9 @@ Future<_Result> _runWithPackages(
     _root,
     'packages',
     'natigen_dart',
-    'bin',
-    'natigen_dart.dart',
+    'test',
+    'support',
+    'natigen_dart_process.dart',
   );
   final result = await io.Process.run(
     io.Platform.resolvedExecutable,

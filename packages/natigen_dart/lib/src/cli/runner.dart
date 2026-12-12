@@ -1798,3 +1798,27 @@ platforms:
     include:
       classes: [com.example.*]
 ''';
+
+/// One whole generation for the natigen worker (lib/src/worker/worker.dart):
+/// every configured platform of [config], with [root] (the request's
+/// base_dir) as the project root. The drivers run in a scratch directory, so
+/// nothing under [root] is written; the files come back keyed by their path
+/// relative to [root].
+Future<Map<String, String>> generateForWorker(
+  NatigenDartConfig config,
+  String root,
+) async {
+  final project = _Project(
+    root: root,
+    config: config,
+    layout: Layout(config, package: _packageName(root)),
+    platforms: [
+      for (final platform in Platform.values)
+        if (config.platforms.containsKey(platform)) platform,
+    ],
+    logger: Logger.detached('natigen-dart')..level = Level.OFF,
+  );
+  return _inScratch(
+    (outputRoot) async => (await _emit(project, outputRoot: outputRoot)).files,
+  );
+}

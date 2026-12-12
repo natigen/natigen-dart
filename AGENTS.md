@@ -38,7 +38,7 @@ dart analyze --fatal-infos
 (cd packages/natigen_dart_runtime && dart test)
 (cd packages/natigen_dart/tool/ts_sidecar && node --test)
 UPDATE_GOLDENS=1 dart test                        # from a package dir, to rewrite golden files after an intended change
-dart run packages/natigen_dart/bin/natigen_dart.dart --help
+dart run packages/natigen_dart/bin/natigen_dart.dart --worker < request.json
 ```
 
 Golden helpers (`expectGolden`, `containsCode`) live in `packages/natigen_dart/test/golden.dart`; golden paths are relative to the package root. The `.d.ts` end-to-end test (`test/drivers/dts_test.dart`) spawns `node` on the sidecar and rewrites `fixtures/lib/generated/greeter/` under `UPDATE_GOLDENS=1`, so run `mise run setup` first.
