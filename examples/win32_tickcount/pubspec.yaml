@@ -10,6 +10,9 @@ dependencies:
   natigen_dart_runtime:
     path: ../../packages/natigen_dart_runtime
   ffi: ^2.2.0
+  # The winmd binding imports and re-exports package:win32 (IUnknown, GUID,
+  # covered symbols) as soon as it binds more than a plain function.
+  win32: ^6.4.0
 
 dev_dependencies:
   natigen_dart:

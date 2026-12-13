@@ -419,6 +419,28 @@ final class _Ctx {
         return (type: types.single, values: values);
       });
 
+  /// [signature] with every Windows binding type it names inside a type
+  /// argument spelled through the `windows` import prefix.
+  ///
+  /// The winmd driver has no facade pass, so a pointer reaches the facade as
+  /// the binding spelled it — `ffi.Pointer<SampleOptions>` — and the bare name
+  /// there is the facade's wrapper class, which is not a `NativeType`. A
+  /// facade type standing on its own is left alone: that one is the wrapper.
+  late final String Function(String) windowsTypes = () {
+    if (!group.contains(Platform.windows)) return (String s) => s;
+    final names = {
+      for (final t in model.types)
+        t.name: ?bindingType(Platform.windows, t.name),
+    };
+    if (names.isEmpty) return (String s) => s;
+    final pattern = RegExp(
+      '(?<=[<,]\\s*)(${names.keys.map(RegExp.escape).join('|')})'
+      '(?=\\s*[>,])',
+    );
+    return (String s) =>
+        s.replaceAllMapped(pattern, (m) => 'windows.${names[m[1]]}');
+  }();
+
   /// The binding library's class name for a facade type on [p], or null when
   /// the type has no binding on that platform.
   String? bindingType(Platform p, String facadeName) {
@@ -616,6 +638,24 @@ String _member(_Unified<TypeDecl> t, _Member m, _Ctx ctx) {
     return b.toString();
   }
 
+  // A COM interface's IID: the binding holds it as a `GUID` named `iid`, which
+  // is what `CoCreateInstance` and `QueryInterface` take, so the facade hands
+  // that out rather than the metadata's string.
+  if (t.shape.kind == TypeKind.interface &&
+      shape.kind == MemberKind.constant &&
+      shape.isStatic &&
+      shape.name == 'IID') {
+    if (ctx.bindingType(Platform.windows, t.name) case final binding?
+        when ctx.group.contains(Platform.windows) &&
+            m.impls.containsKey(Platform.windows)) {
+      _docs(b, shape.docs, shape.availability, markers);
+      b
+        ..writeln("/// This interface's IID, as the `GUID` COM calls take.")
+        ..writeln('static final iid = windows.$binding.iid;');
+      return b.toString();
+    }
+  }
+
   // Build one call expression per platform of the group, collecting
   // marshalling markers as we go.
   final calls = <Platform, String>{};
@@ -635,8 +675,8 @@ String _member(_Unified<TypeDecl> t, _Member m, _Ctx ctx) {
     b.writeln('/// Must be called on the main thread.');
   }
 
-  final params = _params(shape.params);
-  final ret = _facadeReturn(shape.returns, shape.async);
+  final params = ctx.windowsTypes(_params(shape.params));
+  final ret = ctx.windowsTypes(_facadeReturn(shape.returns, shape.async));
   final isConstructor = shape.kind == MemberKind.constructor;
   // Constructors return the wrapped object even though the IR says `void`.
   final isVoid =
@@ -805,7 +845,7 @@ String _function(_Unified<FunctionDecl> f, _Ctx ctx) {
         : call;
   }
   _docs(b, shape.docs, shape.availability, markers);
-  final ret = _facadeReturn(shape.returns, shape.async);
+  final ret = ctx.windowsTypes(_facadeReturn(shape.returns, shape.async));
   final missingExpr = _missing(
     shape.name,
     shape.returns,
@@ -813,7 +853,7 @@ String _function(_Unified<FunctionDecl> f, _Ctx ctx) {
     ctx.policy,
     statement: isVoid,
   );
-  final params = _params(shape.params);
+  final params = ctx.windowsTypes(_params(shape.params));
   if (ctx.single) {
     final call = calls[ctx.group.single] ?? missingExpr;
     b.writeln(
