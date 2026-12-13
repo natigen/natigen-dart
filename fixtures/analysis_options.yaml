@@ -1,3 +1,5 @@
 # Generated code under lib/generated/ is analyzed on purpose: Natigen Dart output
 # must compile. Lints inside it are silenced by its own `ignore_for_file`.
+# The root analysis_options.yaml must not exclude it: its `exclude:` list
+# applies across the whole workspace, this package included.
 include: package:lints/recommended.yaml
