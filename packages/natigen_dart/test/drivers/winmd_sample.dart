@@ -241,6 +241,8 @@ void _flags(MetadataWriter writer, TypeDefOrRef enumType) {
     ('SAMPLE_QUIET', 0),
     ('SAMPLE_NORMAL', 1),
     ('SAMPLE_LOUD', 2),
+    // Win32 enums repeat values under a second name (`*_DEFAULT`, `*_MAX`).
+    ('SAMPLE_DEFAULT', 1),
   ]) {
     final field = writer.writeField(
       name: name,
@@ -299,6 +301,7 @@ void _options(MetadataWriter writer, TypeDefOrRef valueType) {
     ('Length', Uint32Type()),
     ('Caller', NamedValueType(TypeName(sampleNamespace, 'SampleHandle'))),
     ('Prefix', FixedArrayType(Uint16Type(), 16)),
+    ('Context', MutablePointerType(VoidType(), 1)),
   ]) {
     writer.writeField(
       name: name,

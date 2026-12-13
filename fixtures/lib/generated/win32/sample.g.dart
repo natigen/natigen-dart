@@ -96,6 +96,9 @@ enum SampleFlags {
   SAMPLE_NORMAL(1),
   SAMPLE_LOUD(2);
 
+  /// Same value as [SAMPLE_NORMAL].
+  static const SAMPLE_DEFAULT = SAMPLE_NORMAL;
+
   final int value;
   const SampleFlags(this.value);
 
@@ -123,6 +126,8 @@ final class SampleOptions extends ffi.Struct {
 
   @ffi.Array<ffi.Uint16>(16)
   external ffi.Array<ffi.Uint16> Prefix;
+
+  external ffi.Pointer<ffi.Void> Context;
 }
 
 // Not bound, and still reported by `natigen-dart verify`:

@@ -26,6 +26,7 @@ import '../golden.dart';
 import 'winmd_sample.dart';
 
 const _generated = '../../fixtures/lib/generated/win32/sample.g.dart';
+const _facadeDir = '../../fixtures/lib/generated/win32';
 const _vtableCheck = 'fixtures/bin/win32_vtable.dart';
 
 // packages/natigen_dart → repository root.
@@ -152,6 +153,7 @@ void main() {
       ('SAMPLE_QUIET', '0'),
       ('SAMPLE_NORMAL', '1'),
       ('SAMPLE_LOUD', '2'),
+      ('SAMPLE_DEFAULT', '1'),
     ]);
     expect(flags.markers.single.kind, MarkerKind.verify);
     final field = type('SampleOptions').members
@@ -208,6 +210,51 @@ void main() {
       contains('// Not bound, and still reported by `natigen-dart verify`:'),
     );
     expect(binding.source, contains('SampleBox: ObjectType'));
+  });
+
+  test('a pointer field is stored as a pointer, with no annotation', () {
+    final context = type('SampleOptions').members
+        .singleWhere((m) => m.name == 'Context');
+    expect(
+      context.returns,
+      const TypeRef('ffi.Pointer<ffi.Void>', native: 'ffi.Pointer<ffi.Void>'),
+    );
+    // `@ffi.Pointer<ffi.Void>()` is not an annotation dart:ffi accepts.
+    expect(binding.source, isNot(contains('@ffi.Pointer')));
+    expect(
+      binding.source,
+      containsCode('external ffi.Pointer<ffi.Void> Context;'),
+    );
+  });
+
+  test('a repeated enum value gets one switch arm and an alias', () {
+    // A second arm for `1` is an unreachable case under --fatal-infos.
+    expect(binding.source, containsCode('1 => SAMPLE_NORMAL,'));
+    expect(binding.source, isNot(contains('1 => SAMPLE_DEFAULT')));
+    expect(
+      binding.source,
+      containsCode('static const SAMPLE_DEFAULT = SAMPLE_NORMAL;'),
+    );
+    expect(binding.source, isNot(contains('SAMPLE_DEFAULT(1)')));
+  });
+
+  test('the facade reaches the COM interface through the windows prefix', () {
+    final files = emitFacade(
+      {Platform.windows: ir},
+      const FacadeOptions(
+        library: 'sample_facade',
+        bindings: {Platform.windows: 'sample.g.dart'},
+      ),
+    );
+    final io = files['sample_facade_io.g.dart']!;
+    // The binding is imported `as windows`; a bare `ISampleGreeter` or an
+    // `IID` string does not exist on that side of the import.
+    expect(io, contains('windows.ISampleGreeter'));
+    expect(io, contains('windows.ISampleGreeter.iid'));
+    expect(io, isNot(contains('.IID')));
+    for (final MapEntry(:key, :value) in files.entries) {
+      expectGolden(p.join(_facadeDir, key), value);
+    }
   });
 
   test('the generated COM vtable has the layout COM requires', () async {
