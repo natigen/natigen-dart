@@ -6,9 +6,11 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
   exclude:
-    # Emitter goldens import binding libraries that do not exist; the fixtures
-    # package has its own analysis_options.yaml and analyzes generated code.
-    - "**/*.g.dart"
+    # Emitter goldens under packages/*/test import binding libraries that do
+    # not exist. Only those: in a pub workspace this list applies to every
+    # member package, so a wider `**/*.g.dart` also hid fixtures/lib/generated
+    # from `dart analyze fixtures`, which exists to prove that output compiles.
+    - "packages/**/*.g.dart"
     # Flutter and Jaspr apps outside the pub workspace: their dependencies are
     # never resolved here, so the root `dart analyze` cannot check them.
     - "examples/**"
