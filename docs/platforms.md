@@ -198,6 +198,14 @@ side is the same type. The generated COM shape follows `package:win32` — a
 class over `IUnknown` holding a vtable pointer, a chained vtable struct, one
 `asFunction` per slot — for the same reason.
 
+A Win32 enum often gives one value several names (`*_DEFAULT`, `*_MAX`). The
+first name is the enum constant and `fromValue` returns it; each later name is
+a `static const` alias of that constant. The facade hands out a COM interface's
+IID as the binding's `iid`, a `GUID`, which is what `CoCreateInstance` and
+`QueryInterface` take. A package whose binding reaches a COM interface or a
+re-exported symbol imports `package:win32`, so it lists `win32` under
+`dependencies:` in its `pubspec.yaml`.
+
 ## Web — the `dts` driver
 
 The only driver with no upstream generator to lean on, because none exists: the
