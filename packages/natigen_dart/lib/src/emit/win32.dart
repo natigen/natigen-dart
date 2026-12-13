@@ -201,6 +201,18 @@ final class _Emitter {
       refused.add('${decl.name}: enum with no values');
       return '';
     }
+    // Win32 enums give one value several names (`*_DEFAULT`, `*_MAX`). The
+    // first name keeps the value as a constant; the rest become aliases of
+    // it, so `fromValue` has one arm per value and none is unreachable.
+    final first = <String, String>{};
+    final constants = [
+      for (final v in values)
+        if (first.putIfAbsent(v.value, () => v.name) == v.name) v,
+    ];
+    final aliases = [
+      for (final v in values)
+        if (first[v.value] != v.name) v,
+    ];
     final storage = decl.supertypes.singleOrNull?.native ?? 'ffi.Int32';
     final docs = _docs(decl.docs, '');
     final body = StringBuffer()
@@ -208,12 +220,21 @@ final class _Emitter {
       ..write(docs.isEmpty ? '' : '///\n')
       ..writeln('/// Stored and passed as `$storage`.')
       ..writeln('enum ${decl.name} {');
-    for (final (i, value) in values.indexed) {
+    for (final (i, value) in constants.indexed) {
       body
         ..write(_docs(value.docs, _indent))
         ..writeln(
           '$_indent${value.name}(${value.value})'
-          '${i == values.length - 1 ? ';' : ','}',
+          '${i == constants.length - 1 ? ';' : ','}',
+        );
+    }
+    if (aliases.isNotEmpty) body.writeln();
+    for (final alias in aliases) {
+      body
+        ..write(_docs(alias.docs, _indent))
+        ..writeln(
+          '$_indent/// Same value as [${first[alias.value]}].\n'
+          '${_indent}static const ${alias.name} = ${first[alias.value]};',
         );
     }
     body
@@ -225,7 +246,7 @@ final class _Emitter {
         '${_indent}static ${decl.name} fromValue(int value) => '
         'switch (value) {',
       );
-    for (final value in values) {
+    for (final value in constants) {
       body.writeln('$_indent$_indent${value.value} => ${value.name},');
     }
     body
@@ -247,9 +268,12 @@ final class _Emitter {
       if (i > 0) body.writeln();
       final native = member.returns.native;
       body.write(_docs(member.docs, _indent));
-      // A struct field of a compound type carries no annotation; every other
-      // field is annotated with the native type it is stored as.
-      if (native != null && kinds[member.returns.name] != TypeKind.struct) {
+      // A struct field of a compound type or a pointer carries no annotation
+      // (`@ffi.Pointer<…>()` is not one dart:ffi accepts); every other field
+      // is annotated with the native type it is stored as.
+      if (native != null &&
+          !native.startsWith('ffi.Pointer<') &&
+          kinds[member.returns.name] != TypeKind.struct) {
         body.writeln('$_indent@${_annotation(native)}');
       }
       body.writeln('${_indent}external ${member.returns.name} ${member.name};');
